@@ -1,0 +1,3800 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMitra - Your Code Companion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-primary: #0A0A0F;
+            --bg-secondary: #1A1A2E;
+            --bg-card: #16213E;
+            --neon-cyan: #00F0FF;
+            --neon-purple: #8C7CFF;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B8BCC8;
+            --text-muted: #6B7280;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Neon Glow Effects */
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+        
+        .neon-glow-purple {
+            box-shadow: 0 0 20px rgba(140, 124, 255, 0.3);
+        }
+        
+        /* Cards */
+        .glass-card {
+            background: rgba(22, 33, 62, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 20px 40px rgba(0, 240, 255, 0.15);
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            color: var(--bg-primary);
+            font-weight: 600;
+            padding: 14px 28px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 240, 255, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--neon-cyan);
+            background: rgba(0, 240, 255, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .btn-ghost:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .nav-link.active {
+            color: var(--neon-cyan);
+            background: rgba(0, 240, 255, 0.1);
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 2px;
+        }
+        
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 24px;
+        }
+        
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-primary);
+            font-weight: 800;
+            font-size: 22px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 0 20px rgba(0, 240, 255, 0.4),
+                0 0 40px rgba(140, 124, 255, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                0 8px 20px rgba(0, 0, 0, 0.3);
+            transform: perspective(100px) rotateX(5deg);
+        }
+        
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: rotate(45deg);
+            animation: logoShine 4s ease-in-out infinite;
+        }
+        
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            right: 2px;
+            height: 50%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent);
+            border-radius: 10px 10px 20px 20px;
+        }
+        
+        @keyframes logoShine {
+            0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        /* Search */
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Search Suggestions */
+        .search-suggestion {
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .search-suggestion:hover {
+            background: rgba(0, 240, 255, 0.1);
+        }
+        
+        .search-suggestion:last-child {
+            border-bottom: none;
+        }
+        
+        .suggestion-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        .suggestion-content {
+            flex: 1;
+        }
+        
+        .suggestion-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+        
+        .suggestion-meta {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        .search-input {
+            width: 100%;
+            background: rgba(22, 33, 62, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 16px 24px 16px 56px;
+            border-radius: 16px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 0 4px rgba(0, 240, 255, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus + .search-icon {
+            color: var(--neon-cyan);
+        }
+        
+        /* Hero Section */
+        .hero-bg {
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(140, 124, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 240, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(140, 124, 255, 0.1) 0%, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            opacity: 0.5;
+        }
+        
+        /* Hero Illustration */
+        .hero-illustration {
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(140, 124, 255, 0.1));
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=500&h=400&fit=crop&crop=center');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-illustration::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.4), rgba(140, 124, 255, 0.4));
+            z-index: 1;
+        }
+        
+        .hero-mascot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            z-index: 3;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .hero-mascot img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 30px rgba(0, 240, 255, 0.5));
+        }
+        
+        /* Topic Cards */
+        .topic-card {
+            background: rgba(22, 33, 62, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .topic-card:hover::before {
+            left: 100%;
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 20px 40px rgba(0, 240, 255, 0.2);
+        }
+        
+        .topic-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .topic-image {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 16px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .topic-image.html-bg {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(140, 124, 255, 0.8)), url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=80&h=80&fit=crop');
+        }
+        
+        .topic-image.css-bg {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(140, 124, 255, 0.8)), url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop');
+        }
+        
+        .topic-image.js-bg {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(140, 124, 255, 0.8)), url('https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=80&h=80&fit=crop');
+        }
+        
+        .topic-image.react-bg {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(140, 124, 255, 0.8)), url('https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=80&h=80&fit=crop');
+        }
+        
+        .topic-image.node-bg {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(140, 124, 255, 0.8)), url('https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=80&h=80&fit=crop');
+        }
+        
+        .topic-image.python-bg {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(140, 124, 255, 0.8)), url('https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=80&h=80&fit=crop');
+        }
+        
+        .topic-image.database-bg {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(140, 124, 255, 0.8)), url('https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=80&h=80&fit=crop');
+        }
+        
+        .topic-image.devops-bg {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(140, 124, 255, 0.8)), url('https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=80&h=80&fit=crop');
+        }
+        
+        .topic-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        
+        .topic-card:hover .topic-image::before {
+            transform: translateX(100%);
+        }
+        
+        /* Resource Cards */
+        .resource-card {
+            background: rgba(22, 33, 62, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.05), rgba(140, 124, 255, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .resource-card:hover::before {
+            opacity: 1;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 20px 40px rgba(0, 240, 255, 0.15);
+        }
+        
+        .resource-thumbnail {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(140, 124, 255, 0.2));
+            border-radius: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .resource-thumbnail.html-thumb {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.7), rgba(140, 124, 255, 0.7)), url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=400&h=200&fit=crop');
+        }
+        
+        .resource-thumbnail.css-thumb {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.7), rgba(140, 124, 255, 0.7)), url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=200&fit=crop');
+        }
+        
+        .resource-thumbnail.js-thumb {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.7), rgba(140, 124, 255, 0.7)), url('https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=400&h=200&fit=crop');
+        }
+        
+        .resource-thumbnail.react-thumb {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.7), rgba(140, 124, 255, 0.7)), url('https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=200&fit=crop');
+        }
+        
+        .resource-thumbnail.node-thumb {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.7), rgba(140, 124, 255, 0.7)), url('https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=400&h=200&fit=crop');
+        }
+        
+        .resource-thumbnail.python-thumb {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.7), rgba(140, 124, 255, 0.7)), url('https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=400&h=200&fit=crop');
+        }
+        
+        .resource-thumbnail.default-thumb {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.7), rgba(140, 124, 255, 0.7)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=200&fit=crop');
+        }
+        
+        .resource-thumbnail::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.8s ease;
+        }
+        
+        .resource-card:hover .resource-thumbnail::before {
+            transform: translateX(100%);
+        }
+        
+        /* Badges */
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-topic {
+            background: rgba(0, 240, 255, 0.2);
+            color: var(--neon-cyan);
+        }
+        
+        .badge-beginner {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+        
+        .badge-intermediate {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+        
+        .badge-advanced {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100%;
+            background: rgba(10, 10, 15, 0.98);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            transition: right 0.3s ease;
+            z-index: 2000;
+            padding: 80px 24px 24px;
+        }
+        
+        .mobile-menu.active {
+            right: 0;
+        }
+        
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1500;
+        }
+        
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Sections */
+        .section {
+            min-height: 100%;
+            padding: 40px 0;
+        }
+        
+        .section.hidden {
+            display: none;
+        }
+        
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80%;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .form-input {
+            width: 100%;
+            background: rgba(22, 33, 62, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 0 4px rgba(0, 240, 255, 0.1);
+        }
+        
+        .form-select {
+            width: 100%;
+            background: rgba(22, 33, 62, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-select:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 0 4px rgba(0, 240, 255, 0.1);
+        }
+        
+        .form-textarea {
+            width: 100%;
+            background: rgba(22, 33, 62, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 0 4px rgba(0, 240, 255, 0.1);
+        }
+        
+        /* Stats Cards */
+        .stats-card {
+            background: rgba(22, 33, 62, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--neon-purple);
+            box-shadow: 0 12px 30px rgba(140, 124, 255, 0.15);
+        }
+        
+        .stats-number {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        
+        /* Payment Cards */
+        .payment-card {
+            background: rgba(22, 33, 62, 0.6);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .payment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .payment-card:hover::before {
+            left: 100%;
+        }
+        
+        .payment-card:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0, 240, 255, 0.2);
+        }
+        
+        .payment-card.selected {
+            border-color: var(--neon-purple);
+            background: rgba(140, 124, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(140, 124, 255, 0.3);
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background: white;
+            border-radius: 12px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ3aGl0ZSIvPgo8cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0iYmxhY2siLz4KPHJlY3QgeD0iNDAiIHk9IjIwIiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9ImJsYWNrIi8+CjxyZWN0IHg9IjgwIiB5PSIyMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBmaWxsPSJibGFjayIvPgo8cmVjdCB4PSIxMDAiIHk9IjIwIiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9ImJsYWNrIi8+CjxyZWN0IHg9IjE0MCIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0iYmxhY2siLz4KPHJlY3QgeD0iMTYwIiB5PSIyMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBmaWxsPSJibGFjayIvPgo8IS0tIE1vcmUgUVIgY29kZSBwYXR0ZXJuIC0tPgo8cmVjdCB4PSIyMCIgeT0iNDAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0iYmxhY2siLz4KPHJlY3QgeD0iODAiIHk9IjQwIiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9ImJsYWNrIi8+CjxyZWN0IHg9IjE2MCIgeT0iNDAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0iYmxhY2siLz4KPHJlY3QgeD0iNjAiIHk9IjYwIiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9ImJsYWNrIi8+CjxyZWN0IHg9IjEwMCIgeT0iNjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0iYmxhY2siLz4KPHJlY3QgeD0iMTQwIiB5PSI2MCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBmaWxsPSJibGFjayIvPgo8IS0tIENlbnRlciBwYXR0ZXJuIC0tPgo8cmVjdCB4PSI4MCIgeT0iODAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iYmxhY2siLz4KPHJlY3QgeD0iOTAiIHk9IjkwIiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9IndoaXRlIi8+Cjx0ZXh0IHg9IjEwMCIgeT0iMTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSJibGFjayI+U3R1ZHlNaXRyYTwvdGV4dD4KPC9zdmc+');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        
+        .payment-animation {
+            animation: paymentPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes paymentPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Success Animations */
+        .success-checkmark {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+            animation: successPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.4);
+        }
+        
+        .success-checkmark::before {
+            content: '✓';
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            animation: checkmarkDraw 0.8s ease-in-out 0.3s both;
+        }
+        
+        @keyframes successPop {
+            0% { transform: scale(0) rotate(180deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        
+        @keyframes checkmarkDraw {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Confetti Animation */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--neon-cyan);
+            animation: confettiFall 3s linear infinite;
+        }
+        
+        .confetti:nth-child(odd) {
+            background: var(--neon-purple);
+            animation-delay: -0.5s;
+        }
+        
+        .confetti:nth-child(3n) {
+            background: #22c55e;
+            animation-delay: -1s;
+        }
+        
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .payment-success-glow {
+            animation: successGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes successGlow {
+            0% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.3); }
+            100% { box-shadow: 0 0 40px rgba(140, 124, 255, 0.6); }
+        }
+        
+        /* Footer */
+        .footer {
+            background: rgba(10, 10, 15, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.125rem;
+            }
+            
+            .topic-card {
+                padding: 20px;
+            }
+            
+            .resource-card {
+                padding: 20px;
+            }
+            
+            .modal-content {
+                padding: 24px;
+                margin: 20px;
+            }
+            
+            .navbar {
+                padding: 0 16px;
+            }
+        }
+        
+        /* Loading States */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid var(--neon-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Book Cards */
+        .book-card {
+            background: rgba(22, 33, 62, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .book-card:hover::before {
+            left: 100%;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 20px 40px rgba(0, 240, 255, 0.2);
+        }
+        
+        .book-cover {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(140, 124, 255, 0.2));
+            border-radius: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .book-cover.html-cover {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(140, 124, 255, 0.8)), url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=300&h=400&fit=crop');
+        }
+        
+        .book-cover.css-cover {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(140, 124, 255, 0.8)), url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=400&fit=crop');
+        }
+        
+        .book-cover.js-cover {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(140, 124, 255, 0.8)), url('https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=300&h=400&fit=crop');
+        }
+        
+        .book-cover.react-cover {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(140, 124, 255, 0.8)), url('https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=300&h=400&fit=crop');
+        }
+        
+        .book-cover.python-cover {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(140, 124, 255, 0.8)), url('https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=300&h=400&fit=crop');
+        }
+        
+        .book-cover.sql-cover {
+            background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.8), rgba(140, 124, 255, 0.8)), url('https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=300&h=400&fit=crop');
+        }
+        
+        .book-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.8s ease;
+        }
+        
+        .book-card:hover .book-cover::before {
+            transform: translateX(100%);
+        }
+        
+        .book-format-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            color: var(--bg-primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .book-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .book-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        
+        .book-author {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+        
+        .book-description {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+        
+        .book-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        
+        .book-tag {
+            background: rgba(0, 240, 255, 0.2);
+            color: var(--neon-cyan);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .book-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            color: var(--bg-primary);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 240, 255, 0.4);
+        }
+        
+        /* Filter Chips */
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+        
+        .filter-chip {
+            background: rgba(22, 33, 62, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .filter-chip:hover {
+            border-color: var(--neon-cyan);
+            color: var(--text-primary);
+        }
+        
+        .filter-chip.active {
+            background: rgba(0, 240, 255, 0.2);
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+        
+        /* Bookshelf Hero */
+        .bookshelf-hero {
+            background: 
+                radial-gradient(circle at 30% 70%, rgba(140, 124, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(0, 240, 255, 0.15) 0%, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bookshelf-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            opacity: 0.5;
+        }
+        
+        .bookshelf-illustration {
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(140, 124, 255, 0.1));
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop&crop=center');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .bookshelf-illustration::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.4), rgba(140, 124, 255, 0.4));
+            z-index: 1;
+        }
+        
+        .floating-books {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            display: flex;
+            gap: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .floating-book {
+            width: 40px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 240, 255, 0.3);
+        }
+        
+        .floating-book::before {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .floating-book:nth-child(2) {
+            animation-delay: 0.5s;
+            background: linear-gradient(135deg, var(--neon-purple), #ff6b6b);
+        }
+        
+        .floating-book:nth-child(3) {
+            animation-delay: 1s;
+            background: linear-gradient(135deg, #4ecdc4, var(--neon-cyan));
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .empty-state-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+            opacity: 0.6;
+        }
+        
+        .empty-state h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .empty-state p {
+            color: var(--text-muted);
+            font-size: 1.125rem;
+        }
+        
+        /* Book Detail Modal */
+        .book-detail-modal .modal-content {
+            max-width: 800px;
+        }
+        
+        .book-detail-header {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .book-detail-cover {
+            width: 200px;
+            height: 280px;
+            flex-shrink: 0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .book-detail-info {
+            flex: 1;
+        }
+        
+        .book-detail-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .book-detail-author {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            margin-bottom: 16px;
+        }
+        
+        .book-detail-description {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+        
+        .book-detail-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        
+        .book-detail-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .book-detail-meta-item {
+            text-align: center;
+            padding: 16px;
+            background: rgba(22, 33, 62, 0.4);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .book-detail-meta-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin-bottom: 4px;
+        }
+        
+        .book-detail-meta-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        /* List View */
+        .book-list-item {
+            background: rgba(22, 33, 62, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .book-list-item:hover {
+            transform: translateY(-2px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 8px 25px rgba(0, 240, 255, 0.15);
+        }
+        
+        .book-list-cover {
+            width: 80px;
+            height: 100px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .book-list-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .book-list-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        
+        .book-list-author {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        
+        .book-list-description {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .book-list-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        .book-list-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-end;
+        }
+        
+        .view-toggle-btn {
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            color: var(--text-muted);
+        }
+        
+        .view-toggle-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .view-toggle-btn.active {
+            color: var(--neon-cyan);
+            background: rgba(0, 240, 255, 0.1);
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body><!-- Navigation -->
+  <nav class="navbar">
+   <div class="max-w-7xl mx-auto px-6 py-4">
+    <div class="flex items-center justify-between"><!-- Logo -->
+     <div class="logo">
+      <div class="logo-icon">
+       <svg width="24" height="24" viewbox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" /> <path d="M7 10h2v2H7zm4-3h2v2h-2zm4 6h2v2h-2z" />
+       </svg>
+      </div><span class="gradient-text" id="brand-name">StudyMitra</span>
+     </div><!-- Desktop Navigation -->
+     <div class="hidden md:flex items-center space-x-2"><a href="#" class="nav-link active" onclick="showSection('home')"> <span>🏠</span> Home </a> <a href="#" class="nav-link" onclick="showSection('topics')"> <span>📚</span> Topics </a> <a href="#" class="nav-link" onclick="showSection('resources')"> <span>📄</span> Resources </a> <a href="#" class="nav-link" onclick="showSection('search')"> <span>🔍</span> Search </a> <a href="#" class="nav-link" onclick="showSection('admin')"> <span>🛠️</span> Admin </a> <a href="#" class="nav-link" onclick="showSection('bookshelf')"> <span>📚</span> Bookshelf </a> <a href="#" class="nav-link" onclick="showSection('payment')"> <span>💳</span> Payment </a>
+     </div><!-- Mobile Menu Button --> <button class="md:hidden btn-ghost" onclick="toggleMobileMenu()">
+      <svg width="24" height="24" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg></button>
+    </div>
+   </div>
+  </nav><!-- Mobile Menu -->
+  <div class="mobile-overlay" onclick="closeMobileMenu()"></div>
+  <div class="mobile-menu">
+   <div class="space-y-4"><a href="#" class="nav-link active" onclick="showSection('home'); closeMobileMenu();"> <span>🏠</span> Home </a> <a href="#" class="nav-link" onclick="showSection('topics'); closeMobileMenu();"> <span>📚</span> Topics </a> <a href="#" class="nav-link" onclick="showSection('resources'); closeMobileMenu();"> <span>📄</span> Resources </a> <a href="#" class="nav-link" onclick="showSection('search'); closeMobileMenu();"> <span>🔍</span> Search </a> <a href="#" class="nav-link" onclick="showSection('admin'); closeMobileMenu();"> <span>🛠️</span> Admin </a> <a href="#" class="nav-link" onclick="showSection('bookshelf'); closeMobileMenu();"> <span>📚</span> Bookshelf </a> <a href="#" class="nav-link" onclick="showSection('payment'); closeMobileMenu();"> <span>💳</span> Payment </a>
+   </div>
+  </div><!-- Home Section -->
+  <section id="home-section" class="section"><!-- Hero Section -->
+   <div class="hero-bg py-20 px-6 relative">
+    <div class="max-w-6xl mx-auto">
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"><!-- Hero Content -->
+      <div class="text-center lg:text-left">
+       <h1 class="hero-title text-6xl md:text-7xl font-bold mb-6 animate-fade-in-up" id="hero-title">Your Code Companion</h1>
+       <p class="hero-subtitle text-xl md:text-2xl text-gray-300 mb-12 max-w-2xl animate-fade-in-up" id="hero-subtitle">Master web development with curated handwritten notes, mini eBooks, and code snippets designed for the next generation of developers</p><!-- Search Bar -->
+       <div class="search-container mb-12 animate-fade-in-up"><input type="text" class="search-input" placeholder="Search for HTML, CSS, JavaScript, React..." id="hero-search" onkeyup="handleHeroSearch(event)">
+        <svg class="search-icon" width="24" height="24" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+       </div><!-- CTA Buttons -->
+       <div class="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start mb-16 animate-fade-in-up"><button onclick="showSection('resources')" class="btn-primary text-lg animate-float" id="cta-button"> <span>🚀</span> Explore Resources </button> <button onclick="showSection('topics')" class="btn-secondary text-lg animate-float"> <span>📚</span> Browse Topics </button>
+       </div>
+      </div><!-- Hero Illustration -->
+      <div class="flex justify-center lg:justify-end">
+       <div class="hero-illustration animate-float"><!-- 3D Mascot -->
+        <div class="hero-mascot"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=120&amp;h=120&amp;fit=crop&amp;crop=center" alt="StudyMitra 3D Mascot" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+         <div style="display: none; font-size: 60px;">
+          🤖
+         </div>
+        </div><!-- Floating elements around the main illustration -->
+        <div style="position: absolute; top: 20%; left: 10%; font-size: 24px; animation: float 2s ease-in-out infinite;">
+         ⚡
+        </div>
+        <div style="position: absolute; top: 30%; right: 15%; font-size: 20px; animation: float 2.5s ease-in-out infinite;">
+         🎯
+        </div>
+        <div style="position: absolute; bottom: 25%; left: 15%; font-size: 18px; animation: float 3s ease-in-out infinite;">
+         🔥
+        </div>
+        <div style="position: absolute; bottom: 35%; right: 10%; font-size: 22px; animation: float 2.2s ease-in-out infinite;">
+         ✨
+        </div><!-- Floating mascot helper -->
+        <div style="position: absolute; top: 10%; right: 5%; width: 60px; height: 60px; background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; animation: float 2.8s ease-in-out infinite; box-shadow: 0 5px 20px rgba(0, 240, 255, 0.4);">
+         💡
+        </div>
+       </div>
+      </div>
+     </div><!-- Quick Stats -->
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto mt-20">
+      <div class="stats-card animate-fade-in-up">
+       <div class="stats-number" id="total-resources">
+        50+
+       </div>
+       <p class="text-gray-400 font-medium">Resources</p>
+      </div>
+      <div class="stats-card animate-fade-in-up">
+       <div class="stats-number">
+        10+
+       </div>
+       <p class="text-gray-400 font-medium">Topics</p>
+      </div>
+      <div class="stats-card animate-fade-in-up">
+       <div class="stats-number">
+        1000+
+       </div>
+       <p class="text-gray-400 font-medium">Downloads</p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Featured Topics -->
+   <div class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-center mb-4">Popular Topics</h2>
+     <p class="text-xl text-gray-400 text-center mb-16">Start your learning journey with these trending topics</p>
+     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+      <div class="topic-card" onclick="filterByTopic('HTML')">
+       <div class="topic-image html-bg">
+        🌐
+       </div>
+       <h3 class="font-semibold text-lg">HTML</h3>
+       <p class="text-sm text-gray-400 mt-2">Structure &amp; Markup</p>
+      </div>
+      <div class="topic-card" onclick="filterByTopic('CSS')">
+       <div class="topic-image css-bg">
+        🎨
+       </div>
+       <h3 class="font-semibold text-lg">CSS</h3>
+       <p class="text-sm text-gray-400 mt-2">Styling &amp; Design</p>
+      </div>
+      <div class="topic-card" onclick="filterByTopic('JavaScript')">
+       <div class="topic-image js-bg">
+        ⚡
+       </div>
+       <h3 class="font-semibold text-lg">JavaScript</h3>
+       <p class="text-sm text-gray-400 mt-2">Interactive Logic</p>
+      </div>
+      <div class="topic-card" onclick="filterByTopic('React')">
+       <div class="topic-image react-bg">
+        ⚛️
+       </div>
+       <h3 class="font-semibold text-lg">React</h3>
+       <p class="text-sm text-gray-400 mt-2">UI Components</p>
+      </div>
+      <div class="topic-card" onclick="filterByTopic('Node.js')">
+       <div class="topic-image node-bg">
+        🟢
+       </div>
+       <h3 class="font-semibold text-lg">Node.js</h3>
+       <p class="text-sm text-gray-400 mt-2">Backend Runtime</p>
+      </div>
+      <div class="topic-card" onclick="filterByTopic('Python')">
+       <div class="topic-image python-bg">
+        🐍
+       </div>
+       <h3 class="font-semibold text-lg">Python</h3>
+       <p class="text-sm text-gray-400 mt-2">Versatile Language</p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Featured Resources -->
+   <div class="py-20 px-6 bg-gradient-to-b from-transparent to-gray-900/20">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-center mb-4">Featured Resources</h2>
+     <p class="text-xl text-gray-400 text-center mb-16">Handpicked resources to accelerate your learning</p>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="resource-card" onclick="showResourceDetail(1)">
+       <div class="resource-thumbnail html-thumb">
+        📝
+       </div>
+       <div class="flex items-start justify-between mb-4">
+        <div class="flex-1">
+         <h3 class="text-xl font-bold mb-2">HTML Fundamentals</h3>
+         <p class="text-gray-400 text-sm mb-3">Complete guide to HTML fundamentals covering elements, attributes...</p>
+        </div>
+       </div>
+       <div class="flex flex-wrap gap-2 mb-4"><span class="badge badge-topic">HTML</span> <span class="badge badge-beginner">Beginner</span>
+       </div>
+       <div class="flex items-center justify-between"><span class="text-sm text-gray-500">1250 downloads</span> <button onclick="event.stopPropagation(); showResourceDetail(1)" class="btn-primary text-sm"> View Details </button>
+       </div>
+      </div>
+      <div class="resource-card" onclick="showResourceDetail(2)">
+       <div class="resource-thumbnail css-thumb">
+        📚
+       </div>
+       <div class="flex items-start justify-between mb-4">
+        <div class="flex-1">
+         <h3 class="text-xl font-bold mb-2">CSS Flexbox Mastery</h3>
+         <p class="text-gray-400 text-sm mb-3">Master CSS Flexbox with practical examples, common patterns...</p>
+        </div>
+       </div>
+       <div class="flex flex-wrap gap-2 mb-4"><span class="badge badge-topic">CSS</span> <span class="badge badge-intermediate">Intermediate</span>
+       </div>
+       <div class="flex items-center justify-between"><span class="text-sm text-gray-500">890 downloads</span> <button onclick="event.stopPropagation(); showResourceDetail(2)" class="btn-primary text-sm"> View Details </button>
+       </div>
+      </div>
+      <div class="resource-card" onclick="showResourceDetail(3)">
+       <div class="resource-thumbnail js-thumb">
+        💻
+       </div>
+       <div class="flex items-start justify-between mb-4">
+        <div class="flex-1">
+         <h3 class="text-xl font-bold mb-2">JavaScript ES6+ Features</h3>
+         <p class="text-gray-400 text-sm mb-3">Essential ES6+ features every JavaScript developer should know...</p>
+        </div>
+       </div>
+       <div class="flex flex-wrap gap-2 mb-4"><span class="badge badge-topic">JavaScript</span> <span class="badge badge-intermediate">Intermediate</span>
+       </div>
+       <div class="flex items-center justify-between"><span class="text-sm text-gray-500">2100 downloads</span> <button onclick="event.stopPropagation(); showResourceDetail(3)" class="btn-primary text-sm"> View Details </button>
+       </div>
+      </div>
+     </div>
+     <div class="text-center mt-12"><button onclick="showSection('resources')" class="btn-secondary text-lg"> <span>📄</span> View All Resources </button>
+     </div>
+    </div>
+   </div>
+  </section><!-- Topics Section -->
+  <section id="topics-section" class="section hidden">
+   <div class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-center mb-4">Learning Paths</h2>
+     <p class="text-xl text-gray-400 text-center mb-16">Structured learning paths for different skill levels</p>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Frontend Path -->
+      <div class="glass-card p-8">
+       <div class="text-center mb-6">
+        <div class="topic-image mx-auto mb-4">
+         🎨
+        </div>
+        <h3 class="text-2xl font-bold mb-2">Frontend Development</h3>
+        <p class="text-gray-400">Build beautiful user interfaces</p>
+       </div>
+       <div class="space-y-3 mb-6">
+        <div class="flex items-center gap-3"><span class="badge badge-beginner">Beginner</span> <span>HTML &amp; CSS Basics</span>
+        </div>
+        <div class="flex items-center gap-3"><span class="badge badge-intermediate">Intermediate</span> <span>JavaScript Fundamentals</span>
+        </div>
+        <div class="flex items-center gap-3"><span class="badge badge-advanced">Advanced</span> <span>React &amp; Modern Frameworks</span>
+        </div>
+       </div><button onclick="filterByCategory('frontend')" class="btn-primary w-full"> Start Learning </button>
+      </div><!-- Backend Path -->
+      <div class="glass-card p-8">
+       <div class="text-center mb-6">
+        <div class="topic-image mx-auto mb-4">
+         ⚙️
+        </div>
+        <h3 class="text-2xl font-bold mb-2">Backend Development</h3>
+        <p class="text-gray-400">Server-side logic and APIs</p>
+       </div>
+       <div class="space-y-3 mb-6">
+        <div class="flex items-center gap-3"><span class="badge badge-beginner">Beginner</span> <span>Server Fundamentals</span>
+        </div>
+        <div class="flex items-center gap-3"><span class="badge badge-intermediate">Intermediate</span> <span>Database Design</span>
+        </div>
+        <div class="flex items-center gap-3"><span class="badge badge-advanced">Advanced</span> <span>Microservices &amp; DevOps</span>
+        </div>
+       </div><button onclick="filterByCategory('backend')" class="btn-primary w-full"> Start Learning </button>
+      </div><!-- Full Stack Path -->
+      <div class="glass-card p-8">
+       <div class="text-center mb-6">
+        <div class="topic-image mx-auto mb-4">
+         🚀
+        </div>
+        <h3 class="text-2xl font-bold mb-2">Full Stack Development</h3>
+        <p class="text-gray-400">Complete web applications</p>
+       </div>
+       <div class="space-y-3 mb-6">
+        <div class="flex items-center gap-3"><span class="badge badge-beginner">Beginner</span> <span>Web Fundamentals</span>
+        </div>
+        <div class="flex items-center gap-3"><span class="badge badge-intermediate">Intermediate</span> <span>MERN/MEAN Stack</span>
+        </div>
+        <div class="flex items-center gap-3"><span class="badge badge-advanced">Advanced</span> <span>Production Deployment</span>
+        </div>
+       </div><button onclick="filterByCategory('fullstack')" class="btn-primary w-full"> Start Learning </button>
+      </div>
+     </div><!-- All Topics Grid -->
+     <div class="mt-20">
+      <h3 class="text-3xl font-bold text-center mb-12">All Topics</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+       <div class="topic-card" onclick="filterByTopic('HTML')">
+        <div class="topic-image">
+         🌐
+        </div>
+        <h4 class="font-semibold">HTML</h4>
+        <p class="text-xs text-gray-400 mt-1">15 resources</p>
+       </div>
+       <div class="topic-card" onclick="filterByTopic('CSS')">
+        <div class="topic-image">
+         🎨
+        </div>
+        <h4 class="font-semibold">CSS</h4>
+        <p class="text-xs text-gray-400 mt-1">12 resources</p>
+       </div>
+       <div class="topic-card" onclick="filterByTopic('JavaScript')">
+        <div class="topic-image">
+         ⚡
+        </div>
+        <h4 class="font-semibold">JavaScript</h4>
+        <p class="text-xs text-gray-400 mt-1">18 resources</p>
+       </div>
+       <div class="topic-card" onclick="filterByTopic('React')">
+        <div class="topic-image">
+         ⚛️
+        </div>
+        <h4 class="font-semibold">React</h4>
+        <p class="text-xs text-gray-400 mt-1">8 resources</p>
+       </div>
+       <div class="topic-card" onclick="filterByTopic('Node.js')">
+        <div class="topic-image">
+         🟢
+        </div>
+        <h4 class="font-semibold">Node.js</h4>
+        <p class="text-xs text-gray-400 mt-1">6 resources</p>
+       </div>
+       <div class="topic-card" onclick="filterByTopic('Python')">
+        <div class="topic-image">
+         🐍
+        </div>
+        <h4 class="font-semibold">Python</h4>
+        <p class="text-xs text-gray-400 mt-1">10 resources</p>
+       </div>
+       <div class="topic-card" onclick="filterByTopic('Database')">
+        <div class="topic-image database-bg">
+         🗄️
+        </div>
+        <h4 class="font-semibold">Database</h4>
+        <p class="text-xs text-gray-400 mt-1">5 resources</p>
+       </div>
+       <div class="topic-card" onclick="filterByTopic('DevOps')">
+        <div class="topic-image devops-bg">
+         🔧
+        </div>
+        <h4 class="font-semibold">DevOps</h4>
+        <p class="text-xs text-gray-400 mt-1">4 resources</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Resources Section -->
+  <section id="resources-section" class="section hidden">
+   <div class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+     <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12">
+      <div>
+       <h2 class="text-4xl font-bold mb-2">Learning Resources</h2>
+       <p class="text-xl text-gray-400">Curated materials for every skill level</p>
+      </div><button onclick="showSection('admin')" class="btn-primary mt-4 md:mt-0"> <span>➕</span> Add Resource </button>
+     </div><!-- Filters -->
+     <div class="flex flex-wrap gap-4 mb-12"><select id="topic-filter" class="form-select w-auto min-w-[150px]" onchange="applyFilters()"> <option value="">All Topics</option> <option value="HTML">HTML</option> <option value="CSS">CSS</option> <option value="JavaScript">JavaScript</option> <option value="React">React</option> <option value="Node.js">Node.js</option> <option value="Python">Python</option> <option value="Database">Database</option> </select> <select id="difficulty-filter" class="form-select w-auto min-w-[150px]" onchange="applyFilters()"> <option value="">All Levels</option> <option value="Beginner">Beginner</option> <option value="Intermediate">Intermediate</option> <option value="Advanced">Advanced</option> </select> <select id="type-filter" class="form-select w-auto min-w-[150px]" onchange="applyFilters()"> <option value="">All Types</option> <option value="Handwritten Notes">Handwritten Notes</option> <option value="Mini eBook">Mini eBook</option> <option value="Code Snippet">Code Snippet</option> <option value="Cheat Sheet">Cheat Sheet</option> </select> <button onclick="clearFilters()" class="btn-secondary"> Clear Filters </button>
+     </div><!-- Resources Grid -->
+     <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Resources will be populated here -->
+     </div><!-- No Results -->
+     <div id="no-resources" class="text-center py-16 hidden"><span class="text-6xl mb-4 block">📚</span>
+      <h3 class="text-2xl font-bold mb-2">No resources found</h3>
+      <p class="text-gray-400 mb-8">Try adjusting your filters or search terms</p><button onclick="clearFilters()" class="btn-primary"> Show All Resources </button>
+     </div>
+    </div>
+   </div>
+  </section><!-- Search Section -->
+  <section id="search-section" class="section hidden">
+   <div class="py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+     <h2 class="text-4xl font-bold text-center mb-4">Search Resources</h2>
+     <p class="text-xl text-gray-400 text-center mb-12">Find exactly what you're looking for</p><!-- Search Bar -->
+     <div class="search-container mb-12"><input type="text" class="search-input" placeholder="Search by title, topic, tags, or description..." id="main-search" onkeyup="handleSearch(event)">
+      <svg class="search-icon" width="24" height="24" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+     </div><!-- Search Results -->
+     <div id="search-results" class="space-y-6"><!-- Results will be populated here -->
+     </div><!-- No Search Results -->
+     <div id="no-search-results" class="text-center py-16 hidden"><span class="text-6xl mb-4 block">🔍</span>
+      <h3 class="text-2xl font-bold mb-2">No results found</h3>
+      <p class="text-gray-400">Try different keywords or browse our topics</p>
+     </div><!-- Search Suggestions -->
+     <div id="search-suggestions" class="text-center py-16">
+      <h3 class="text-2xl font-bold mb-6">Popular Searches</h3>
+      <div class="flex flex-wrap justify-center gap-3"><button onclick="searchFor('HTML basics')" class="badge badge-topic cursor-pointer hover:bg-opacity-30">HTML basics</button> <button onclick="searchFor('CSS flexbox')" class="badge badge-topic cursor-pointer hover:bg-opacity-30">CSS flexbox</button> <button onclick="searchFor('JavaScript functions')" class="badge badge-topic cursor-pointer hover:bg-opacity-30">JavaScript functions</button> <button onclick="searchFor('React hooks')" class="badge badge-topic cursor-pointer hover:bg-opacity-30">React hooks</button> <button onclick="searchFor('Node.js API')" class="badge badge-topic cursor-pointer hover:bg-opacity-30">Node.js API</button> <button onclick="searchFor('Python loops')" class="badge badge-topic cursor-pointer hover:bg-opacity-30">Python loops</button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Admin Section -->
+  <section id="admin-section" class="section hidden">
+   <div class="py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+     <h2 class="text-4xl font-bold text-center mb-4">Add New Resource</h2>
+     <p class="text-xl text-gray-400 text-center mb-12">Share your knowledge with the community</p>
+     <div class="glass-card p-8">
+      <form id="resource-form" onsubmit="handleResourceSubmit(event)">
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="form-group"><label class="form-label">Title *</label> <input type="text" name="title" class="form-input" placeholder="e.g., HTML Basics Guide" required>
+        </div>
+        <div class="form-group"><label class="form-label">Topic *</label> <select name="topic" class="form-select" required> <option value="">Select Topic</option> <option value="HTML">HTML</option> <option value="CSS">CSS</option> <option value="JavaScript">JavaScript</option> <option value="React">React</option> <option value="Node.js">Node.js</option> <option value="Python">Python</option> <option value="Database">Database</option> </select>
+        </div>
+        <div class="form-group"><label class="form-label">Difficulty *</label> <select name="difficulty" class="form-select" required> <option value="">Select Difficulty</option> <option value="Beginner">Beginner</option> <option value="Intermediate">Intermediate</option> <option value="Advanced">Advanced</option> </select>
+        </div>
+        <div class="form-group"><label class="form-label">Type *</label> <select name="type" class="form-select" required> <option value="">Select Type</option> <option value="Handwritten Notes">Handwritten Notes</option> <option value="Mini eBook">Mini eBook</option> <option value="Code Snippet">Code Snippet</option> <option value="Cheat Sheet">Cheat Sheet</option> </select>
+        </div>
+        <div class="form-group"><label class="form-label">Pages</label> <input type="number" name="pages" class="form-input" placeholder="e.g., 15" min="1">
+        </div>
+        <div class="form-group"><label class="form-label">File Size</label> <input type="text" name="size" class="form-input" placeholder="e.g., 2.5 MB">
+        </div>
+       </div>
+       <div class="form-group"><label class="form-label">Tags</label> <input type="text" name="tags" class="form-input" placeholder="e.g., html, web, frontend (comma-separated)">
+       </div>
+       <div class="form-group"><label class="form-label">Description *</label> <textarea name="description" class="form-textarea" placeholder="Describe what this resource covers..." required></textarea>
+       </div><!-- File Upload UI -->
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="form-group"><label class="form-label">Upload PDF</label>
+         <div class="border-2 border-dashed border-gray-600 rounded-lg p-8 text-center hover:border-cyan-400 transition-colors cursor-pointer">
+          <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" stroke="currentColor" fill="none" viewbox="0 0 48 48"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <p class="text-gray-400">Click to upload PDF</p>
+          <p class="text-sm text-gray-500 mt-2">PDF files up to 10MB</p>
+         </div>
+        </div>
+        <div class="form-group"><label class="form-label">Upload Preview Image</label>
+         <div class="border-2 border-dashed border-gray-600 rounded-lg p-8 text-center hover:border-purple-400 transition-colors cursor-pointer">
+          <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" stroke="currentColor" fill="none" viewbox="0 0 48 48"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20v-2a2 2 0 012-2h1m1 0h.01m0 0H10m0 0v.01M14 4h1a2 2 0 012 2v1m-1 0h.01m0 0H16m0 0v.01M20 4h1a2 2 0 012 2v1m-1 0h.01m0 0H22m0 0v.01M26 4h1a2 2 0 012 2v1m-1 0h.01m0 0H28m0 0v.01M32 4h1a2 2 0 012 2v1m-1 0h.01m0 0H34m0 0v.01M38 4h1a2 2 0 012 2v1m-1 0h.01m0 0H40m0 0v.01M44 4h1a2 2 0 012 2v1m-1 0h.01m0 0H46m0 0v.01" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <p class="text-gray-400">Click to upload image</p>
+          <p class="text-sm text-gray-500 mt-2">PNG, JPG up to 5MB</p>
+         </div>
+        </div>
+       </div>
+       <div class="flex gap-4 pt-6"><button type="submit" class="btn-primary flex-1" id="submit-btn"> <span>📤</span> Add Resource </button> <button type="button" onclick="resetForm()" class="btn-secondary"> <span>🔄</span> Reset </button>
+       </div>
+      </form>
+     </div>
+    </div>
+   </div>
+  </section><!-- Bookshelf Section -->
+  <section id="bookshelf-section" class="section hidden"><!-- Hero Section -->
+   <div class="bookshelf-hero py-20 px-6 relative">
+    <div class="max-w-6xl mx-auto">
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"><!-- Hero Content -->
+      <div class="text-center lg:text-left">
+       <h1 class="text-6xl md:text-7xl font-bold mb-6 animate-fade-in-up"><span class="gradient-text">StudyMitra</span><br><span class="text-white">Bookshelf</span></h1>
+       <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-2xl animate-fade-in-up">Find the best books, e-books, and PDFs for coding &amp; tech learning. Curated collection for developers and students.</p><!-- Enhanced Search Bar -->
+       <div class="search-container mb-8 animate-fade-in-up"><input type="text" class="search-input" placeholder="Search for books, authors, topics (e.g., 'JavaScript', 'React Hooks', 'Python')..." id="bookshelf-search" onkeyup="handleBookSearch(event)" oninput="showSearchSuggestions(event)">
+        <svg class="search-icon" width="24" height="24" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg><!-- Search Suggestions Dropdown -->
+        <div id="search-suggestions-dropdown" class="absolute top-full left-0 right-0 bg-gray-800 border border-gray-600 rounded-lg mt-2 max-h-60 overflow-y-auto z-50 hidden"><!-- Suggestions will be populated here -->
+        </div>
+       </div><!-- Search Results Info -->
+       <div id="search-results-info" class="mb-8 text-center lg:text-left hidden">
+        <p class="text-gray-400"><span id="results-count">0</span> books found for "<span id="search-query" class="text-cyan-400"></span>"</p>
+       </div><!-- Quick Stats -->
+       <div class="grid grid-cols-3 gap-6 max-w-md mx-auto lg:mx-0">
+        <div class="text-center">
+         <div class="text-3xl font-bold gradient-text" id="total-books-count">
+          50+
+         </div>
+         <p class="text-sm text-gray-400">Books</p>
+        </div>
+        <div class="text-center">
+         <div class="text-3xl font-bold gradient-text">
+          6
+         </div>
+         <p class="text-sm text-gray-400">Topics</p>
+        </div>
+        <div class="text-center">
+         <div class="text-3xl font-bold gradient-text">
+          Free
+         </div>
+         <p class="text-sm text-gray-400">Access</p>
+        </div>
+       </div>
+      </div><!-- Hero Illustration -->
+      <div class="flex justify-center lg:justify-end">
+       <div class="bookshelf-illustration animate-float"><!-- Floating Books -->
+        <div class="floating-books">
+         <div class="floating-book"></div>
+         <div class="floating-book"></div>
+         <div class="floating-book"></div>
+        </div><!-- Floating elements around the illustration -->
+        <div style="position: absolute; top: 15%; left: 10%; font-size: 24px; animation: float 2s ease-in-out infinite;">
+         📚
+        </div>
+        <div style="position: absolute; top: 25%; right: 15%; font-size: 20px; animation: float 2.5s ease-in-out infinite;">
+         💡
+        </div>
+        <div style="position: absolute; bottom: 20%; left: 15%; font-size: 18px; animation: float 3s ease-in-out infinite;">
+         🎯
+        </div>
+        <div style="position: absolute; bottom: 30%; right: 10%; font-size: 22px; animation: float 2.2s ease-in-out infinite;">
+         ⚡
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Quick Topic Navigation -->
+   <div class="py-8 px-6 bg-gradient-to-b from-transparent to-gray-900/10">
+    <div class="max-w-6xl mx-auto">
+     <h3 class="text-2xl font-bold mb-8 text-center">Browse by Topic</h3><!-- Topic Cards -->
+     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+      <div class="topic-card cursor-pointer" onclick="filterBooksByTopic('HTML')">
+       <div class="topic-image html-bg">
+        🌐
+       </div>
+       <h4 class="font-semibold text-sm">HTML</h4>
+       <p class="text-xs text-gray-400 mt-1" id="html-count">0 books</p>
+      </div>
+      <div class="topic-card cursor-pointer" onclick="filterBooksByTopic('CSS')">
+       <div class="topic-image css-bg">
+        🎨
+       </div>
+       <h4 class="font-semibold text-sm">CSS</h4>
+       <p class="text-xs text-gray-400 mt-1" id="css-count">0 books</p>
+      </div>
+      <div class="topic-card cursor-pointer" onclick="filterBooksByTopic('JavaScript')">
+       <div class="topic-image js-bg">
+        ⚡
+       </div>
+       <h4 class="font-semibold text-sm">JavaScript</h4>
+       <p class="text-xs text-gray-400 mt-1" id="javascript-count">0 books</p>
+      </div>
+      <div class="topic-card cursor-pointer" onclick="filterBooksByTopic('React')">
+       <div class="topic-image react-bg">
+        ⚛️
+       </div>
+       <h4 class="font-semibold text-sm">React</h4>
+       <p class="text-xs text-gray-400 mt-1" id="react-count">0 books</p>
+      </div>
+      <div class="topic-card cursor-pointer" onclick="filterBooksByTopic('Python')">
+       <div class="topic-image python-bg">
+        🐍
+       </div>
+       <h4 class="font-semibold text-sm">Python</h4>
+       <p class="text-xs text-gray-400 mt-1" id="python-count">0 books</p>
+      </div>
+      <div class="topic-card cursor-pointer" onclick="filterBooksByTopic('Database')">
+       <div class="topic-image database-bg">
+        🗄️
+       </div>
+       <h4 class="font-semibold text-sm">Database</h4>
+       <p class="text-xs text-gray-400 mt-1" id="database-count">0 books</p>
+      </div>
+     </div><!-- Filter Chips -->
+     <div class="filter-chips justify-center"><button class="filter-chip active" onclick="filterBooks('all')">All Books</button> <button class="filter-chip" onclick="filterBooks('HTML')">HTML</button> <button class="filter-chip" onclick="filterBooks('CSS')">CSS</button> <button class="filter-chip" onclick="filterBooks('JavaScript')">JavaScript</button> <button class="filter-chip" onclick="filterBooks('React')">React</button> <button class="filter-chip" onclick="filterBooks('Python')">Python</button> <button class="filter-chip" onclick="filterBooks('Database')">Database</button>
+     </div><!-- Format & Difficulty Filters -->
+     <div class="flex flex-wrap gap-4 justify-center mb-8"><select id="book-format-filter" class="form-select w-auto min-w-[150px]" onchange="applyBookFilters()"> <option value="">All Formats</option> <option value="PDF">PDF</option> <option value="eBook">eBook</option> </select> <select id="book-difficulty-filter" class="form-select w-auto min-w-[150px]" onchange="applyBookFilters()"> <option value="">All Levels</option> <option value="Beginner">Beginner</option> <option value="Intermediate">Intermediate</option> <option value="Advanced">Advanced</option> </select> <button onclick="clearBookFilters()" class="btn-secondary"> Clear All Filters </button>
+     </div>
+    </div>
+   </div><!-- Books Display Section -->
+   <div class="py-8 px-6">
+    <div class="max-w-6xl mx-auto"><!-- Section Title -->
+     <div class="flex items-center justify-between mb-8">
+      <h3 class="text-3xl font-bold" id="books-section-title">All Books</h3>
+      <div class="flex items-center gap-4"><span class="text-gray-400" id="showing-count">Showing all books</span>
+       <div class="flex gap-2"><button onclick="toggleView('grid')" id="grid-view-btn" class="view-toggle-btn active">
+         <svg width="20" height="20" fill="currentColor" viewbox="0 0 20 20"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+         </svg></button> <button onclick="toggleView('list')" id="list-view-btn" class="view-toggle-btn">
+         <svg width="20" height="20" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd" />
+         </svg></button>
+       </div>
+      </div>
+     </div><!-- Books Grid -->
+     <div id="books-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Books will be populated here -->
+     </div><!-- Books List View -->
+     <div id="books-list" class="space-y-4 hidden"><!-- Books will be populated here -->
+     </div><!-- Empty State -->
+     <div id="no-books" class="empty-state hidden">
+      <div class="empty-state-icon">
+       📚
+      </div>
+      <h3>No books found</h3>
+      <p>Try adjusting your search terms or browse our topic categories</p><button onclick="clearBookSearch()" class="btn-primary mt-4"> <span>🔍</span> Browse All Books </button>
+     </div><!-- Loading State -->
+     <div id="books-loading" class="text-center py-16 hidden">
+      <div class="spinner mx-auto mb-4"></div>
+      <p class="text-gray-400">Searching books...</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Hero Section -->
+  <div class="bookshelf-hero py-20 px-6 relative">
+   <div class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"><!-- Hero Content -->
+     <div class="text-center lg:text-left">
+      <h1 class="text-6xl md:text-7xl font-bold mb-6 animate-fade-in-up"><span class="gradient-text">StudyMitra</span><br><span class="text-white">Bookshelf</span></h1>
+      <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-2xl animate-fade-in-up">Find the best books, e-books, and PDFs for coding &amp; tech learning. Curated collection for developers and students.</p><!-- Search Bar -->
+      <div class="search-container mb-12 animate-fade-in-up"><input type="text" class="search-input" placeholder="Search for books, authors, topics..." id="bookshelf-search" onkeyup="handleBookSearch(event)">
+       <svg class="search-icon" width="24" height="24" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+       </svg>
+      </div><!-- Quick Stats -->
+      <div class="grid grid-cols-3 gap-6 max-w-md mx-auto lg:mx-0">
+       <div class="text-center">
+        <div class="text-3xl font-bold gradient-text">
+         50+
+        </div>
+        <p class="text-sm text-gray-400">Books</p>
+       </div>
+       <div class="text-center">
+        <div class="text-3xl font-bold gradient-text">
+         8
+        </div>
+        <p class="text-sm text-gray-400">Topics</p>
+       </div>
+       <div class="text-center">
+        <div class="text-3xl font-bold gradient-text">
+         Free
+        </div>
+        <p class="text-sm text-gray-400">Access</p>
+       </div>
+      </div>
+     </div><!-- Hero Illustration -->
+     <div class="flex justify-center lg:justify-end">
+      <div class="bookshelf-illustration animate-float"><!-- Floating Books -->
+       <div class="floating-books">
+        <div class="floating-book"></div>
+        <div class="floating-book"></div>
+        <div class="floating-book"></div>
+       </div><!-- Floating elements around the illustration -->
+       <div style="position: absolute; top: 15%; left: 10%; font-size: 24px; animation: float 2s ease-in-out infinite;">
+        📚
+       </div>
+       <div style="position: absolute; top: 25%; right: 15%; font-size: 20px; animation: float 2.5s ease-in-out infinite;">
+        💡
+       </div>
+       <div style="position: absolute; bottom: 20%; left: 15%; font-size: 18px; animation: float 3s ease-in-out infinite;">
+        🎯
+       </div>
+       <div style="position: absolute; bottom: 30%; right: 10%; font-size: 22px; animation: float 2.2s ease-in-out infinite;">
+        ⚡
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Filters Section -->
+  <div class="py-12 px-6">
+   <div class="max-w-6xl mx-auto">
+    <h3 class="text-2xl font-bold mb-8 text-center">Browse by Category</h3><!-- Filter Chips -->
+    <div class="filter-chips justify-center"><button class="filter-chip active" onclick="filterBooks('all')">All Books</button> <button class="filter-chip" onclick="filterBooks('HTML')">HTML</button> <button class="filter-chip" onclick="filterBooks('CSS')">CSS</button> <button class="filter-chip" onclick="filterBooks('JavaScript')">JavaScript</button> <button class="filter-chip" onclick="filterBooks('React')">React</button> <button class="filter-chip" onclick="filterBooks('Python')">Python</button> <button class="filter-chip" onclick="filterBooks('Database')">Database</button>
+    </div><!-- Format & Difficulty Filters -->
+    <div class="flex flex-wrap gap-4 justify-center mb-8"><select id="book-format-filter" class="form-select w-auto min-w-[150px]" onchange="applyBookFilters()"> <option value="">All Formats</option> <option value="PDF">PDF</option> <option value="eBook">eBook</option> </select> <select id="book-difficulty-filter" class="form-select w-auto min-w-[150px]" onchange="applyBookFilters()"> <option value="">All Levels</option> <option value="Beginner">Beginner</option> <option value="Intermediate">Intermediate</option> <option value="Advanced">Advanced</option> </select> <button onclick="clearBookFilters()" class="btn-secondary"> Clear Filters </button>
+    </div>
+   </div>
+  </div><!-- Books Grid -->
+  <div class="py-8 px-6">
+   <div class="max-w-6xl mx-auto">
+    <div id="books-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Books will be populated here -->
+    </div><!-- Empty State -->
+    <div id="no-books" class="empty-state hidden">
+     <div class="empty-state-icon">
+      📚
+     </div>
+     <h3>No books found</h3>
+     <p>Try another search or browse our categories</p>
+    </div>
+   </div>
+  </div> <!-- Payment Section -->
+  <section id="payment-section" class="section hidden">
+   <div class="py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+     <h2 class="text-4xl font-bold text-center mb-4">Premium Access</h2>
+     <p class="text-xl text-gray-400 text-center mb-12">Unlock all premium resources and features</p><!-- Pricing Cards -->
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+      <div class="payment-card" onclick="selectPlan('basic')">
+       <div class="text-center">
+        <h3 class="text-2xl font-bold mb-2">Basic</h3>
+        <div class="text-4xl font-bold gradient-text mb-4">
+         ₹99
+        </div>
+        <p class="text-gray-400 mb-6">Per month</p>
+        <ul class="space-y-3 text-left">
+         <li class="flex items-center gap-2"><span class="text-green-400">✓</span> <span>Access to 20+ resources</span></li>
+         <li class="flex items-center gap-2"><span class="text-green-400">✓</span> <span>Basic support</span></li>
+         <li class="flex items-center gap-2"><span class="text-green-400">✓</span> <span>Monthly updates</span></li>
+        </ul>
+       </div>
+      </div>
+      <div class="payment-card selected" onclick="selectPlan('pro')">
+       <div class="text-center">
+        <div class="badge badge-topic mb-4">
+         Most Popular
+        </div>
+        <h3 class="text-2xl font-bold mb-2">Pro</h3>
+        <div class="text-4xl font-bold gradient-text mb-4">
+         ₹199
+        </div>
+        <p class="text-gray-400 mb-6">Per month</p>
+        <ul class="space-y-3 text-left">
+         <li class="flex items-center gap-2"><span class="text-green-400">✓</span> <span>Access to all resources</span></li>
+         <li class="flex items-center gap-2"><span class="text-green-400">✓</span> <span>Priority support</span></li>
+         <li class="flex items-center gap-2"><span class="text-green-400">✓</span> <span>Weekly updates</span></li>
+         <li class="flex items-center gap-2"><span class="text-green-400">✓</span> <span>Exclusive content</span></li>
+        </ul>
+       </div>
+      </div>
+      <div class="payment-card" onclick="selectPlan('enterprise')">
+       <div class="text-center">
+        <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+        <div class="text-4xl font-bold gradient-text mb-4">
+         ₹499
+        </div>
+        <p class="text-gray-400 mb-6">Per month</p>
+        <ul class="space-y-3 text-left">
+         <li class="flex items-center gap-2"><span class="text-green-400">✓</span> <span>Everything in Pro</span></li>
+         <li class="flex items-center gap-2"><span class="text-green-400">✓</span> <span>Team collaboration</span></li>
+         <li class="flex items-center gap-2"><span class="text-green-400">✓</span> <span>Custom resources</span></li>
+         <li class="flex items-center gap-2"><span class="text-green-400">✓</span> <span>24/7 support</span></li>
+        </ul>
+       </div>
+      </div>
+     </div><!-- Payment Methods -->
+     <div class="glass-card p-8">
+      <h3 class="text-2xl font-bold mb-6">Payment Method</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8"><!-- UPI Payment -->
+       <div class="payment-card" onclick="selectPaymentMethod('upi')">
+        <div class="flex items-center gap-4">
+         <div class="w-12 h-12 bg-gradient-to-r from-orange-400 to-red-500 rounded-lg flex items-center justify-center text-2xl">
+          📱
+         </div>
+         <div>
+          <h4 class="font-semibold">UPI Payment</h4>
+          <p class="text-sm text-gray-400">Pay with any UPI app</p>
+         </div>
+        </div>
+       </div><!-- Card Payment -->
+       <div class="payment-card" onclick="selectPaymentMethod('card')">
+        <div class="flex items-center gap-4">
+         <div class="w-12 h-12 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg flex items-center justify-center text-2xl">
+          💳
+         </div>
+         <div>
+          <h4 class="font-semibold">Card Payment</h4>
+          <p class="text-sm text-gray-400">Credit/Debit cards</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Payment Form -->
+      <div id="payment-form" class="space-y-6">
+       <div class="form-group"><label class="form-label">Email Address</label> <input type="email" class="form-input" placeholder="your@email.com" required>
+       </div>
+       <div id="upi-section" class="hidden">
+        <div class="text-center mb-6">
+         <h4 class="font-semibold mb-4">Scan QR Code to Pay</h4>
+         <div class="qr-code payment-animation"></div>
+         <p class="text-sm text-gray-400 mt-4">Scan with any UPI app like GPay, PhonePe, Paytm</p>
+        </div>
+        <div class="form-group"><label class="form-label">Or Enter UPI ID</label> <input type="text" class="form-input" placeholder="yourname@upi">
+        </div>
+       </div>
+       <div id="card-section">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+         <div class="form-group"><label class="form-label">Card Number</label> <input type="text" class="form-input" placeholder="1234 5678 9012 3456">
+         </div>
+         <div class="form-group"><label class="form-label">Cardholder Name</label> <input type="text" class="form-input" placeholder="John Doe">
+         </div>
+         <div class="form-group"><label class="form-label">Expiry Date</label> <input type="text" class="form-input" placeholder="MM/YY">
+         </div>
+         <div class="form-group"><label class="form-label">CVV</label> <input type="text" class="form-input" placeholder="123">
+         </div>
+        </div>
+       </div>
+       <div class="border-t border-gray-700 pt-6">
+        <div class="flex justify-between items-center mb-6"><span class="text-lg">Total Amount:</span> <span class="text-2xl font-bold gradient-text" id="total-amount">₹199</span>
+        </div><button onclick="processPayment()" class="btn-primary w-full text-lg"> <span>💳</span> Pay Now </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Resource Detail Modal -->
+  <div id="resource-modal" class="modal">
+   <div class="modal-content">
+    <div class="flex justify-between items-start mb-6">
+     <h3 class="text-2xl font-bold" id="modal-title">Resource Details</h3><button onclick="closeResourceModal()" class="btn-ghost">
+      <svg width="24" height="24" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div>
+    <div id="modal-content"><!-- Content will be populated dynamically -->
+    </div>
+   </div>
+  </div><!-- Book Detail Modal -->
+  <div id="book-detail-modal" class="modal book-detail-modal">
+   <div class="modal-content">
+    <div class="flex justify-between items-start mb-6">
+     <h3 class="text-2xl font-bold">Book Details</h3><button onclick="closeBookModal()" class="btn-ghost">
+      <svg width="24" height="24" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div>
+    <div id="book-modal-content"><!-- Content will be populated dynamically -->
+    </div>
+   </div>
+  </div><!-- Payment Success Modal -->
+  <div id="payment-success-modal" class="modal">
+   <div class="modal-content text-center payment-success-glow"><!-- Confetti Elements -->
+    <div class="confetti" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="confetti" style="left: 20%; animation-delay: 0.2s;"></div>
+    <div class="confetti" style="left: 30%; animation-delay: 0.4s;"></div>
+    <div class="confetti" style="left: 40%; animation-delay: 0.6s;"></div>
+    <div class="confetti" style="left: 50%; animation-delay: 0.8s;"></div>
+    <div class="confetti" style="left: 60%; animation-delay: 1s;"></div>
+    <div class="confetti" style="left: 70%; animation-delay: 1.2s;"></div>
+    <div class="confetti" style="left: 80%; animation-delay: 1.4s;"></div>
+    <div class="confetti" style="left: 90%; animation-delay: 1.6s;"></div>
+    <div class="success-checkmark"></div>
+    <h3 class="text-3xl font-bold mb-4 gradient-text">Payment Successful!</h3>
+    <p class="text-xl text-gray-400 mb-8">Welcome to StudyMitra Premium!</p>
+    <div class="space-y-4 mb-8">
+     <p class="text-gray-300 animate-fade-in-up">✓ Access to all premium resources</p>
+     <p class="text-gray-300 animate-fade-in-up" style="animation-delay: 0.2s;">✓ Priority support activated</p>
+     <p class="text-gray-300 animate-fade-in-up" style="animation-delay: 0.4s;">✓ Exclusive content unlocked</p>
+    </div><button onclick="closePaymentModal()" class="btn-primary animate-fade-in-up" style="animation-delay: 0.6s;"> <span>🚀</span> Start Learning </button>
+   </div>
+  </div><!-- Footer -->
+  <footer class="footer">
+   <div class="max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+     <div>
+      <div class="logo mb-4">
+       <div class="logo-icon">
+        <svg width="24" height="24" viewbox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+        </svg>
+       </div><span class="gradient-text">StudyMitra</span>
+      </div>
+      <p class="text-gray-400">Your code companion for mastering web development with curated resources.</p>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-4">Resources</h4>
+      <ul class="space-y-2 text-gray-400">
+       <li><a href="#" class="hover:text-white transition-colors">Handwritten Notes</a></li>
+       <li><a href="#" class="hover:text-white transition-colors">Mini eBooks</a></li>
+       <li><a href="#" class="hover:text-white transition-colors">Code Snippets</a></li>
+       <li><a href="#" class="hover:text-white transition-colors">Cheat Sheets</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-4">Topics</h4>
+      <ul class="space-y-2 text-gray-400">
+       <li><a href="#" class="hover:text-white transition-colors">Frontend Development</a></li>
+       <li><a href="#" class="hover:text-white transition-colors">Backend Development</a></li>
+       <li><a href="#" class="hover:text-white transition-colors">Full Stack</a></li>
+       <li><a href="#" class="hover:text-white transition-colors">Database</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-4">Community</h4>
+      <ul class="space-y-2 text-gray-400">
+       <li><a href="#" class="hover:text-white transition-colors">Discord</a></li>
+       <li><a href="#" class="hover:text-white transition-colors">GitHub</a></li>
+       <li><a href="#" class="hover:text-white transition-colors">Twitter</a></li>
+       <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+      </ul>
+     </div>
+    </div>
+    <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+     <p>© 2024 StudyMitra. Made with ❤️ for developers by developers.</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+        // Configuration
+        const defaultConfig = {
+            hero_title: "Your Code Companion",
+            hero_subtitle: "Master web development with curated handwritten notes, mini eBooks, and code snippets designed for the next generation of developers",
+            cta_text: "Explore Resources"
+        };
+
+        // Sample Data
+        const books = [
+            {
+                id: 1,
+                title: "HTML & CSS: Design and Build Websites",
+                author: "Jon Duckett",
+                description: "A full-color introduction to the basics of HTML and CSS from the publishers of Wrox. Every lesson starts with a photograph and an inspiring quote or piece of text to engage the reader.",
+                topic: "HTML",
+                format: "PDF",
+                difficulty: "Beginner",
+                pages: 490,
+                size: "15.2 MB",
+                tags: ["HTML", "CSS", "Web Design", "Frontend"],
+                rating: 4.8,
+                downloads: 12500,
+                coverClass: "html-cover"
+            },
+            {
+                id: 2,
+                title: "Learning Web Design: A Beginner's Guide",
+                author: "Jennifer Niederst Robbins",
+                description: "Do you want to build web pages but have no prior experience? This friendly guide is the perfect place to start. You'll begin at square one, learning how the web and web pages work.",
+                topic: "CSS",
+                format: "eBook",
+                difficulty: "Beginner",
+                pages: 628,
+                size: "8.7 MB",
+                tags: ["Web Design", "HTML", "CSS", "Responsive"],
+                rating: 4.6,
+                downloads: 9800,
+                coverClass: "css-cover"
+            },
+            {
+                id: 3,
+                title: "Eloquent JavaScript: A Modern Introduction",
+                author: "Marijn Haverbeke",
+                description: "JavaScript lies at the heart of almost every modern web application. This book provides an intensive introduction and deep dives into the language.",
+                topic: "JavaScript",
+                format: "PDF",
+                difficulty: "Intermediate",
+                pages: 472,
+                size: "12.1 MB",
+                tags: ["JavaScript", "Programming", "ES6", "Modern JS"],
+                rating: 4.9,
+                downloads: 18700,
+                coverClass: "js-cover"
+            },
+            {
+                id: 4,
+                title: "You Don't Know JS: Scope & Closures",
+                author: "Kyle Simpson",
+                description: "No matter how much experience you have with JavaScript, odds are you don't fully understand the language. This concise yet in-depth guide takes you inside scope and closures.",
+                topic: "JavaScript",
+                format: "eBook",
+                difficulty: "Advanced",
+                pages: 98,
+                size: "3.2 MB",
+                tags: ["JavaScript", "Advanced", "Scope", "Closures"],
+                rating: 4.7,
+                downloads: 15200,
+                coverClass: "js-cover"
+            },
+            {
+                id: 5,
+                title: "Learning React: Modern Patterns for Developing React Apps",
+                author: "Alex Banks & Eve Porcello",
+                description: "If you want to learn how to build efficient React applications, this is your book. Ideal for web developers and software engineers who understand how JavaScript, CSS, and HTML work in the browser.",
+                topic: "React",
+                format: "PDF",
+                difficulty: "Intermediate",
+                pages: 350,
+                size: "11.8 MB",
+                tags: ["React", "JavaScript", "Components", "Hooks"],
+                rating: 4.5,
+                downloads: 11400,
+                coverClass: "react-cover"
+            },
+            {
+                id: 6,
+                title: "Python Crash Course: A Hands-On Introduction",
+                author: "Eric Matthes",
+                description: "Python Crash Course is a fast-paced, thorough introduction to Python that will have you writing programs, solving problems, and making things that work in no time.",
+                topic: "Python",
+                format: "PDF",
+                difficulty: "Beginner",
+                pages: 544,
+                size: "16.5 MB",
+                tags: ["Python", "Programming", "Beginner", "Projects"],
+                rating: 4.8,
+                downloads: 22100,
+                coverClass: "python-cover"
+            },
+            {
+                id: 7,
+                title: "SQL in 10 Minutes, Sams Teach Yourself",
+                author: "Ben Forta",
+                description: "Sams Teach Yourself SQL in 10 Minutes offers straightforward, practical answers when you need fast results. By working through the book's 22 lessons of 10 minutes or less, you'll learn what you need to know to take advantage of SQL.",
+                topic: "Database",
+                format: "eBook",
+                difficulty: "Beginner",
+                pages: 256,
+                size: "5.4 MB",
+                tags: ["SQL", "Database", "Query", "Beginner"],
+                rating: 4.4,
+                downloads: 8900,
+                coverClass: "sql-cover"
+            },
+            {
+                id: 8,
+                title: "CSS: The Definitive Guide",
+                author: "Eric A. Meyer & Estelle Weyl",
+                description: "If you're a web designer or app developer interested in sophisticated page styling, improved accessibility, and saving time and effort, this book is for you.",
+                topic: "CSS",
+                format: "PDF",
+                difficulty: "Advanced",
+                pages: 1090,
+                size: "25.3 MB",
+                tags: ["CSS", "Advanced", "Styling", "Layout"],
+                rating: 4.6,
+                downloads: 7600,
+                coverClass: "css-cover"
+            },
+            {
+                id: 9,
+                title: "Automate the Boring Stuff with Python",
+                author: "Al Sweigart",
+                description: "In this fully revised second edition of the best-selling classic Automate the Boring Stuff with Python, you'll learn how to use Python to write programs that do in minutes what would take you hours to do by hand.",
+                topic: "Python",
+                format: "eBook",
+                difficulty: "Intermediate",
+                pages: 592,
+                size: "14.7 MB",
+                tags: ["Python", "Automation", "Scripting", "Practical"],
+                rating: 4.7,
+                downloads: 19300,
+                coverClass: "python-cover"
+            }
+        ];
+
+        const resources = [
+            {
+                id: 1,
+                title: "HTML Fundamentals",
+                topic: "HTML",
+                difficulty: "Beginner",
+                type: "Handwritten Notes",
+                tags: ["html", "web", "markup", "structure"],
+                pages: 12,
+                size: "2.1 MB",
+                author: "StudyMitra Team",
+                description: "Complete guide to HTML fundamentals covering elements, attributes, semantic markup, and best practices for modern web development.",
+                downloads: 1250
+            },
+            {
+                id: 2,
+                title: "CSS Flexbox Mastery",
+                topic: "CSS",
+                difficulty: "Intermediate",
+                type: "Mini eBook",
+                tags: ["css", "flexbox", "layout", "responsive"],
+                pages: 28,
+                size: "4.7 MB",
+                author: "Sarah Chen",
+                description: "Master CSS Flexbox with practical examples, common patterns, and real-world layouts. Includes interactive exercises and cheat sheets.",
+                downloads: 890
+            },
+            {
+                id: 3,
+                title: "JavaScript ES6+ Features",
+                topic: "JavaScript",
+                difficulty: "Intermediate",
+                type: "Code Snippet",
+                tags: ["javascript", "es6", "modern", "syntax"],
+                pages: 8,
+                size: "1.3 MB",
+                author: "Alex Rodriguez",
+                description: "Essential ES6+ features every JavaScript developer should know. Arrow functions, destructuring, modules, and more with practical examples.",
+                downloads: 2100
+            },
+            {
+                id: 4,
+                title: "React Hooks Deep Dive",
+                topic: "React",
+                difficulty: "Advanced",
+                type: "Mini eBook",
+                tags: ["react", "hooks", "state", "effects"],
+                pages: 45,
+                size: "6.2 MB",
+                author: "Mike Johnson",
+                description: "Comprehensive guide to React Hooks including useState, useEffect, custom hooks, and advanced patterns for modern React development.",
+                downloads: 1560
+            },
+            {
+                id: 5,
+                title: "Node.js API Development",
+                topic: "Node.js",
+                difficulty: "Intermediate",
+                type: "Handwritten Notes",
+                tags: ["nodejs", "api", "express", "backend"],
+                pages: 22,
+                size: "3.4 MB",
+                author: "Emma Wilson",
+                description: "Build robust APIs with Node.js and Express. Covers routing, middleware, authentication, error handling, and deployment strategies.",
+                downloads: 750
+            },
+            {
+                id: 6,
+                title: "Python Data Structures",
+                topic: "Python",
+                difficulty: "Beginner",
+                type: "Cheat Sheet",
+                tags: ["python", "data-structures", "lists", "dictionaries"],
+                pages: 6,
+                size: "0.8 MB",
+                author: "David Kim",
+                description: "Quick reference for Python data structures including lists, tuples, dictionaries, and sets with common operations and examples.",
+                downloads: 980
+            },
+            {
+                id: 7,
+                title: "Database Design Principles",
+                topic: "Database",
+                difficulty: "Intermediate",
+                type: "Mini eBook",
+                tags: ["database", "sql", "design", "normalization"],
+                pages: 35,
+                size: "5.1 MB",
+                author: "Lisa Zhang",
+                description: "Learn database design fundamentals, normalization, relationships, indexing, and query optimization for efficient data management.",
+                downloads: 670
+            },
+            {
+                id: 8,
+                title: "CSS Grid Layout Guide",
+                topic: "CSS",
+                difficulty: "Intermediate",
+                type: "Handwritten Notes",
+                tags: ["css", "grid", "layout", "responsive"],
+                pages: 18,
+                size: "2.9 MB",
+                author: "Tom Anderson",
+                description: "Master CSS Grid with step-by-step examples, common patterns, and responsive design techniques for modern web layouts.",
+                downloads: 1120
+            },
+            {
+                id: 9,
+                title: "JavaScript Async Programming",
+                topic: "JavaScript",
+                difficulty: "Advanced",
+                type: "Code Snippet",
+                tags: ["javascript", "async", "promises", "await"],
+                pages: 15,
+                size: "2.2 MB",
+                author: "Rachel Green",
+                description: "Master asynchronous JavaScript with promises, async/await, error handling, and advanced patterns for modern web applications.",
+                downloads: 1890
+            },
+            {
+                id: 10,
+                title: "React Component Patterns",
+                topic: "React",
+                difficulty: "Advanced",
+                type: "Mini eBook",
+                tags: ["react", "components", "patterns", "architecture"],
+                pages: 52,
+                size: "7.8 MB",
+                author: "Chris Taylor",
+                description: "Advanced React component patterns including render props, higher-order components, compound components, and modern patterns.",
+                downloads: 1340
+            }
+        ];
+
+        // State
+        let currentSection = 'home';
+        let filteredResources = [...resources];
+        let searchResults = [];
+        let selectedPlan = 'pro';
+        let selectedPaymentMethod = 'card';
+        let filteredBooks = [...books];
+        let bookSearchResults = [];
+        let currentBookFilter = 'all';
+
+        // Element SDK Integration
+        async function initElementSDK() {
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (config) => {
+                        const heroTitle = document.getElementById('hero-title');
+                        const heroSubtitle = document.getElementById('hero-subtitle');
+                        const ctaButton = document.getElementById('cta-button');
+                        
+                        if (heroTitle) heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+                        if (heroSubtitle) heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+                        if (ctaButton) {
+                            const span = ctaButton.querySelector('span');
+                            ctaButton.innerHTML = '';
+                            ctaButton.appendChild(span);
+                            ctaButton.appendChild(document.createTextNode(' ' + (config.cta_text || defaultConfig.cta_text)));
+                        }
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [],
+                        borderables: [],
+                        fontEditable: undefined,
+                        fontSizeable: undefined
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ["hero_title", config.hero_title || defaultConfig.hero_title],
+                        ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                        ["cta_text", config.cta_text || defaultConfig.cta_text]
+                    ])
+                });
+            }
+        }
+
+        // Navigation Functions
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionName + '-section');
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.querySelectorAll(`[onclick*="showSection('${sectionName}')"]`).forEach(link => {
+                link.classList.add('active');
+            });
+            
+            currentSection = sectionName;
+            
+            // Load section-specific content
+            switch(sectionName) {
+                case 'resources':
+                    renderResources();
+                    break;
+                case 'search':
+                    document.getElementById('main-search').focus();
+                    break;
+                case 'bookshelf':
+                    renderBooks();
+                    break;
+            }
+        }
+
+        // Mobile Menu Functions
+        function toggleMobileMenu() {
+            const menu = document.querySelector('.mobile-menu');
+            const overlay = document.querySelector('.mobile-overlay');
+            
+            menu.classList.add('active');
+            overlay.classList.add('active');
+        }
+
+        function closeMobileMenu() {
+            const menu = document.querySelector('.mobile-menu');
+            const overlay = document.querySelector('.mobile-overlay');
+            
+            menu.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        // Resource Functions
+        function renderResources() {
+            const grid = document.getElementById('resources-grid');
+            const noResources = document.getElementById('no-resources');
+            
+            if (filteredResources.length === 0) {
+                grid.innerHTML = '';
+                noResources.classList.remove('hidden');
+                return;
+            }
+            
+            noResources.classList.add('hidden');
+            
+            grid.innerHTML = filteredResources.map(resource => {
+                const thumbnailClass = getResourceThumbnailClass(resource.topic);
+                return `
+                    <div class="resource-card" onclick="showResourceDetail(${resource.id})">
+                        <div class="resource-thumbnail ${thumbnailClass}">${getResourceIcon(resource.type)}</div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold mb-2">${resource.title}</h3>
+                                <p class="text-gray-400 text-sm mb-3">${resource.description.substring(0, 100)}...</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="badge badge-topic">${resource.topic}</span>
+                            <span class="badge badge-${resource.difficulty.toLowerCase()}">${resource.difficulty}</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm text-gray-400 mb-4">
+                            <span>${resource.type}</span>
+                            <span>${resource.pages} pages • ${resource.size}</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500">${resource.downloads} downloads</span>
+                            <button onclick="event.stopPropagation(); showResourceDetail(${resource.id})" class="btn-primary text-sm">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showResourceDetail(resourceId) {
+            const resource = resources.find(r => r.id === resourceId);
+            if (!resource) return;
+            
+            const modal = document.getElementById('resource-modal');
+            const title = document.getElementById('modal-title');
+            const content = document.getElementById('modal-content');
+            
+            title.textContent = resource.title;
+            
+            const thumbnailClass = getResourceThumbnailClass(resource.topic);
+            
+            content.innerHTML = `
+                <div class="space-y-6">
+                    <!-- Banner Image -->
+                    <div class="resource-thumbnail ${thumbnailClass} h-64 mb-6 relative">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-6xl mb-2">${getResourceIcon(resource.type)}</div>
+                                <h3 class="text-2xl font-bold text-white">${resource.title}</h3>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4">
+                        <div class="flex-1">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="badge badge-topic">${resource.topic}</span>
+                                <span class="badge badge-${resource.difficulty.toLowerCase()}">${resource.difficulty}</span>
+                            </div>
+                            <p class="text-gray-400">${resource.type} • ${resource.pages} pages • ${resource.size}</p>
+                            <p class="text-sm text-gray-500 mt-1">By ${resource.author}</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-2">Description</h4>
+                        <p class="text-gray-400">${resource.description}</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-2">Tags</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${resource.tags.map(tag => `<span class="badge badge-topic">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-800 bg-opacity-50 rounded-lg p-4">
+                        <h4 class="font-semibold mb-2">PDF Preview</h4>
+                        <div class="bg-gray-700 rounded-lg h-48 flex items-center justify-center relative overflow-hidden cursor-pointer hover:bg-gray-600 transition-colors">
+                            <div class="absolute inset-0 ${thumbnailClass} opacity-20"></div>
+                            
+                            <!-- Preview Thumbnail -->
+                            <div class="absolute top-4 left-4 w-16 h-20 bg-white rounded shadow-lg opacity-80">
+                                <div class="p-1">
+                                    <div class="w-full h-2 bg-gray-300 rounded mb-1"></div>
+                                    <div class="w-3/4 h-1 bg-gray-300 rounded mb-1"></div>
+                                    <div class="w-full h-1 bg-gray-300 rounded mb-1"></div>
+                                    <div class="w-2/3 h-1 bg-gray-300 rounded mb-1"></div>
+                                    <div class="w-full h-1 bg-gray-300 rounded mb-1"></div>
+                                    <div class="w-4/5 h-1 bg-gray-300 rounded"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Scroll Icon -->
+                            <div class="absolute top-4 right-4 text-gray-400 animate-bounce">
+                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 3a1 1 0 01.707.293l3 3a1 1 0 01-1.414 1.414L10 5.414 7.707 7.707a1 1 0 01-1.414-1.414l3-3A1 1 0 0110 3zm-3.707 9.293a1 1 0 011.414 0L10 14.586l2.293-2.293a1 1 0 011.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            
+                            <div class="text-center text-gray-400 relative z-10">
+                                <svg class="mx-auto h-12 w-12 mb-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/>
+                                </svg>
+                                <p>PDF Preview Available</p>
+                                <p class="text-xs mt-1">Click to view full document</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <button onclick="downloadResource(${resource.id})" class="btn-primary flex-1">
+                            <span>📥</span> Download Resource
+                        </button>
+                        <button onclick="shareResource(${resource.id})" class="btn-secondary">
+                            <span>🔗</span> Share
+                        </button>
+                    </div>
+                    
+                    <div class="text-center text-sm text-gray-500">
+                        Downloaded ${resource.downloads} times • Last updated 2 days ago
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        function closeResourceModal() {
+            document.getElementById('resource-modal').classList.remove('active');
+        }
+
+        function downloadResource(resourceId) {
+            const resource = resources.find(r => r.id === resourceId);
+            if (resource) {
+                showToast(`Downloading ${resource.title}...`, 'success');
+                // Simulate download
+                setTimeout(() => {
+                    showToast('Download completed!', 'success');
+                }, 2000);
+            }
+        }
+
+        function shareResource(resourceId) {
+            const resource = resources.find(r => r.id === resourceId);
+            if (resource) {
+                if (navigator.share) {
+                    navigator.share({
+                        title: resource.title,
+                        text: resource.description,
+                        url: window.location.href
+                    });
+                } else {
+                    // Fallback: copy to clipboard
+                    navigator.clipboard.writeText(window.location.href);
+                    showToast('Link copied to clipboard!', 'success');
+                }
+            }
+        }
+
+        // Filter Functions
+        function applyFilters() {
+            const topicFilter = document.getElementById('topic-filter').value;
+            const difficultyFilter = document.getElementById('difficulty-filter').value;
+            const typeFilter = document.getElementById('type-filter').value;
+            
+            filteredResources = resources.filter(resource => {
+                return (!topicFilter || resource.topic === topicFilter) &&
+                       (!difficultyFilter || resource.difficulty === difficultyFilter) &&
+                       (!typeFilter || resource.type === typeFilter);
+            });
+            
+            renderResources();
+        }
+
+        function clearFilters() {
+            document.getElementById('topic-filter').value = '';
+            document.getElementById('difficulty-filter').value = '';
+            document.getElementById('type-filter').value = '';
+            filteredResources = [...resources];
+            renderResources();
+        }
+
+        function filterByTopic(topic) {
+            showSection('resources');
+            setTimeout(() => {
+                document.getElementById('topic-filter').value = topic;
+                applyFilters();
+            }, 100);
+        }
+
+        function filterByCategory(category) {
+            const categoryTopics = {
+                'frontend': ['HTML', 'CSS', 'JavaScript', 'React'],
+                'backend': ['Node.js', 'Python', 'Database'],
+                'fullstack': ['JavaScript', 'React', 'Node.js']
+            };
+            
+            const topics = categoryTopics[category] || [];
+            if (topics.length > 0) {
+                filterByTopic(topics[0]);
+            }
+        }
+
+        // Search Functions
+        function handleSearch(event) {
+            const query = event.target.value.toLowerCase().trim();
+            
+            if (query.length === 0) {
+                searchResults = [];
+                renderSearchResults();
+                return;
+            }
+            
+            if (event.key === 'Enter' || query.length >= 2) {
+                performSearch(query);
+            }
+        }
+
+        function handleHeroSearch(event) {
+            const query = event.target.value.toLowerCase().trim();
+            
+            if (event.key === 'Enter' && query.length > 0) {
+                showSection('search');
+                setTimeout(() => {
+                    document.getElementById('main-search').value = query;
+                    performSearch(query);
+                }, 100);
+            }
+        }
+
+        function performSearch(query) {
+            searchResults = resources.filter(resource => 
+                resource.title.toLowerCase().includes(query) ||
+                resource.description.toLowerCase().includes(query) ||
+                resource.topic.toLowerCase().includes(query) ||
+                resource.tags.some(tag => tag.toLowerCase().includes(query)) ||
+                resource.author.toLowerCase().includes(query)
+            );
+            
+            renderSearchResults();
+        }
+
+        function searchFor(query) {
+            document.getElementById('main-search').value = query;
+            performSearch(query.toLowerCase());
+        }
+
+        function renderSearchResults() {
+            const resultsContainer = document.getElementById('search-results');
+            const noResults = document.getElementById('no-search-results');
+            const suggestions = document.getElementById('search-suggestions');
+            
+            if (searchResults.length === 0 && document.getElementById('main-search').value.trim() !== '') {
+                resultsContainer.innerHTML = '';
+                noResults.classList.remove('hidden');
+                suggestions.classList.add('hidden');
+                return;
+            }
+            
+            if (searchResults.length === 0) {
+                resultsContainer.innerHTML = '';
+                noResults.classList.add('hidden');
+                suggestions.classList.remove('hidden');
+                return;
+            }
+            
+            noResults.classList.add('hidden');
+            suggestions.classList.add('hidden');
+            
+            resultsContainer.innerHTML = searchResults.map(resource => `
+                <div class="resource-card" onclick="showResourceDetail(${resource.id})">
+                    <div class="flex items-start gap-4">
+                        <div class="resource-thumbnail w-24 h-24 flex-shrink-0">${getResourceIcon(resource.type)}</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold mb-2">${resource.title}</h3>
+                            <p class="text-gray-400 mb-3">${resource.description}</p>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="badge badge-topic">${resource.topic}</span>
+                                <span class="badge badge-${resource.difficulty.toLowerCase()}">${resource.difficulty}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm text-gray-400">
+                                <span>${resource.type} • ${resource.pages} pages</span>
+                                <span>${resource.downloads} downloads</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Admin Functions
+        function handleResourceSubmit(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const submitBtn = document.getElementById('submit-btn');
+            
+            // Show loading state
+            submitBtn.innerHTML = '<div class="spinner"></div> Adding...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                const newResource = {
+                    id: resources.length + 1,
+                    title: formData.get('title'),
+                    topic: formData.get('topic'),
+                    difficulty: formData.get('difficulty'),
+                    type: formData.get('type'),
+                    tags: formData.get('tags').split(',').map(tag => tag.trim()).filter(tag => tag),
+                    pages: parseInt(formData.get('pages')) || 1,
+                    size: formData.get('size') || '1 MB',
+                    author: 'Community Contributor',
+                    description: formData.get('description'),
+                    downloads: 0
+                };
+                
+                resources.push(newResource);
+                filteredResources = [...resources];
+                
+                showToast('Resource added successfully!', 'success');
+                resetForm();
+                
+                // Update stats
+                document.getElementById('total-resources').textContent = resources.length + '+';
+                
+                // Reset button
+                submitBtn.innerHTML = '<span>📤</span> Add Resource';
+                submitBtn.disabled = false;
+                
+            }, 2000);
+        }
+
+        function resetForm() {
+            document.getElementById('resource-form').reset();
+        }
+
+        // Payment Functions
+        function selectPlan(plan) {
+            selectedPlan = plan;
+            
+            // Update UI
+            document.querySelectorAll('.payment-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            event.currentTarget.classList.add('selected');
+            
+            // Update total amount
+            const amounts = {
+                'basic': '₹99',
+                'pro': '₹199',
+                'enterprise': '₹499'
+            };
+            
+            document.getElementById('total-amount').textContent = amounts[plan];
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            
+            // Update UI
+            document.querySelectorAll('#payment-form .payment-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            event.currentTarget.classList.add('selected');
+            
+            // Show/hide sections
+            const upiSection = document.getElementById('upi-section');
+            const cardSection = document.getElementById('card-section');
+            
+            if (method === 'upi') {
+                upiSection.classList.remove('hidden');
+                cardSection.classList.add('hidden');
+            } else {
+                upiSection.classList.add('hidden');
+                cardSection.classList.remove('hidden');
+            }
+        }
+
+        function processPayment() {
+            const button = event.target;
+            button.innerHTML = '<div class="spinner"></div> Processing...';
+            button.disabled = true;
+            
+            // Simulate payment processing
+            setTimeout(() => {
+                button.innerHTML = '<span>💳</span> Pay Now';
+                button.disabled = false;
+                
+                // Show success modal
+                document.getElementById('payment-success-modal').classList.add('active');
+            }, 3000);
+        }
+
+        function closePaymentModal() {
+            document.getElementById('payment-success-modal').classList.remove('active');
+            showSection('home');
+        }
+
+        // Bookshelf Functions
+        let currentView = 'grid';
+        let isSearching = false;
+        let searchTimeout;
+        
+        function renderBooks() {
+            updateBookCounts();
+            updateDisplayInfo();
+            
+            if (currentView === 'grid') {
+                renderBooksGrid();
+            } else {
+                renderBooksList();
+            }
+        }
+        
+        function renderBooksGrid() {
+            const grid = document.getElementById('books-grid');
+            const list = document.getElementById('books-list');
+            const noBooks = document.getElementById('no-books');
+            
+            list.classList.add('hidden');
+            
+            if (filteredBooks.length === 0) {
+                grid.innerHTML = '';
+                grid.classList.add('hidden');
+                noBooks.classList.remove('hidden');
+                return;
+            }
+            
+            grid.classList.remove('hidden');
+            noBooks.classList.add('hidden');
+            
+            grid.innerHTML = filteredBooks.map(book => `
+                <div class="book-card" onclick="showBookDetail(${book.id})">
+                    <div class="book-cover ${book.coverClass}">
+                        <div class="book-format-badge">${book.format}</div>
+                        📚
+                    </div>
+                    
+                    <div class="book-info">
+                        <h3 class="book-title">${book.title}</h3>
+                        <p class="book-author">by ${book.author}</p>
+                        <p class="book-description">${book.description.substring(0, 120)}...</p>
+                        
+                        <div class="book-tags">
+                            ${book.tags.slice(0, 3).map(tag => `<span class="book-tag">#${tag}</span>`).join('')}
+                        </div>
+                        
+                        <div class="book-meta">
+                            <span>${book.pages} pages</span>
+                            <span>${book.size}</span>
+                        </div>
+                        
+                        <button onclick="event.stopPropagation(); downloadBook(${book.id})" class="download-btn">
+                            <span>📥</span> Download ${book.format}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function renderBooksList() {
+            const grid = document.getElementById('books-grid');
+            const list = document.getElementById('books-list');
+            const noBooks = document.getElementById('no-books');
+            
+            grid.classList.add('hidden');
+            
+            if (filteredBooks.length === 0) {
+                list.innerHTML = '';
+                list.classList.add('hidden');
+                noBooks.classList.remove('hidden');
+                return;
+            }
+            
+            list.classList.remove('hidden');
+            noBooks.classList.add('hidden');
+            
+            list.innerHTML = filteredBooks.map(book => `
+                <div class="book-list-item" onclick="showBookDetail(${book.id})">
+                    <div class="book-list-cover ${book.coverClass}">
+                        <div class="book-format-badge">${book.format}</div>
+                        📚
+                    </div>
+                    
+                    <div class="book-list-info">
+                        <h3 class="book-list-title">${book.title}</h3>
+                        <p class="book-list-author">by ${book.author}</p>
+                        <p class="book-list-description">${book.description}</p>
+                        
+                        <div class="book-list-meta">
+                            <span class="badge badge-topic">${book.topic}</span>
+                            <span class="badge badge-${book.difficulty.toLowerCase()}">${book.difficulty}</span>
+                            <span>${book.pages} pages</span>
+                            <span>${book.size}</span>
+                            <span>⭐ ${book.rating}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="book-list-actions">
+                        <button onclick="event.stopPropagation(); downloadBook(${book.id})" class="btn-primary text-sm">
+                            <span>📥</span> Download
+                        </button>
+                        <span class="text-xs text-gray-500">${book.downloads.toLocaleString()} downloads</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function toggleView(view) {
+            currentView = view;
+            
+            // Update button states
+            document.getElementById('grid-view-btn').classList.toggle('active', view === 'grid');
+            document.getElementById('list-view-btn').classList.toggle('active', view === 'list');
+            
+            renderBooks();
+        }
+        
+        function updateBookCounts() {
+            const topics = ['HTML', 'CSS', 'JavaScript', 'React', 'Python', 'Database'];
+            
+            topics.forEach(topic => {
+                const count = books.filter(book => book.topic === topic).length;
+                const element = document.getElementById(topic.toLowerCase() + '-count');
+                if (element) {
+                    element.textContent = `${count} book${count !== 1 ? 's' : ''}`;
+                }
+            });
+            
+            // Update total count
+            const totalElement = document.getElementById('total-books-count');
+            if (totalElement) {
+                totalElement.textContent = books.length + '+';
+            }
+        }
+        
+        function updateDisplayInfo() {
+            const sectionTitle = document.getElementById('books-section-title');
+            const showingCount = document.getElementById('showing-count');
+            
+            if (isSearching) {
+                const query = document.getElementById('bookshelf-search').value;
+                sectionTitle.textContent = `Search Results`;
+                showingCount.textContent = `${filteredBooks.length} book${filteredBooks.length !== 1 ? 's' : ''} found`;
+                
+                // Update search results info
+                document.getElementById('search-results-info').classList.remove('hidden');
+                document.getElementById('results-count').textContent = filteredBooks.length;
+                document.getElementById('search-query').textContent = query;
+            } else if (currentBookFilter !== 'all') {
+                sectionTitle.textContent = `${currentBookFilter} Books`;
+                showingCount.textContent = `${filteredBooks.length} book${filteredBooks.length !== 1 ? 's' : ''}`;
+                document.getElementById('search-results-info').classList.add('hidden');
+            } else {
+                sectionTitle.textContent = 'All Books';
+                showingCount.textContent = `Showing ${filteredBooks.length} book${filteredBooks.length !== 1 ? 's' : ''}`;
+                document.getElementById('search-results-info').classList.add('hidden');
+            }
+        }
+
+        function showBookDetail(bookId) {
+            const book = books.find(b => b.id === bookId);
+            if (!book) return;
+            
+            const modal = document.getElementById('book-detail-modal');
+            const content = document.getElementById('book-modal-content');
+            
+            content.innerHTML = `
+                <div class="book-detail-header">
+                    <div class="book-detail-cover ${book.coverClass}">
+                        <div class="book-format-badge">${book.format}</div>
+                        📚
+                    </div>
+                    
+                    <div class="book-detail-info">
+                        <h2 class="book-detail-title">${book.title}</h2>
+                        <p class="book-detail-author">by ${book.author}</p>
+                        <p class="book-detail-description">${book.description}</p>
+                        
+                        <div class="book-detail-tags">
+                            ${book.tags.map(tag => `<span class="book-tag">#${tag}</span>`).join('')}
+                        </div>
+                        
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="flex items-center gap-1">
+                                <span class="text-yellow-400">⭐</span>
+                                <span class="font-semibold">${book.rating}</span>
+                            </div>
+                            <span class="badge badge-${book.difficulty.toLowerCase()}">${book.difficulty}</span>
+                            <span class="badge badge-topic">${book.topic}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="book-detail-meta">
+                    <div class="book-detail-meta-item">
+                        <div class="book-detail-meta-value">${book.pages}</div>
+                        <div class="book-detail-meta-label">Pages</div>
+                    </div>
+                    <div class="book-detail-meta-item">
+                        <div class="book-detail-meta-value">${book.size}</div>
+                        <div class="book-detail-meta-label">File Size</div>
+                    </div>
+                    <div class="book-detail-meta-item">
+                        <div class="book-detail-meta-value">${book.format}</div>
+                        <div class="book-detail-meta-label">Format</div>
+                    </div>
+                    <div class="book-detail-meta-item">
+                        <div class="book-detail-meta-value">${book.downloads.toLocaleString()}</div>
+                        <div class="book-detail-meta-label">Downloads</div>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4">
+                    <button onclick="downloadBook(${book.id})" class="btn-primary flex-1">
+                        <span>📥</span> Download ${book.format}
+                    </button>
+                    <button onclick="shareBook(${book.id})" class="btn-secondary">
+                        <span>🔗</span> Share
+                    </button>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        function closeBookModal() {
+            document.getElementById('book-detail-modal').classList.remove('active');
+        }
+
+        function downloadBook(bookId) {
+            const book = books.find(b => b.id === bookId);
+            if (book) {
+                showToast(`Downloading ${book.title}...`, 'success');
+                // Simulate download
+                setTimeout(() => {
+                    showToast('Download completed!', 'success');
+                }, 2000);
+            }
+        }
+
+        function shareBook(bookId) {
+            const book = books.find(b => b.id === bookId);
+            if (book) {
+                if (navigator.share) {
+                    navigator.share({
+                        title: book.title,
+                        text: `Check out "${book.title}" by ${book.author}`,
+                        url: window.location.href
+                    });
+                } else {
+                    navigator.clipboard.writeText(window.location.href);
+                    showToast('Link copied to clipboard!', 'success');
+                }
+            }
+        }
+
+        function filterBooks(topic) {
+            currentBookFilter = topic;
+            
+            // Update filter chips
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            applyBookFilters();
+        }
+
+        function applyBookFilters() {
+            const formatFilter = document.getElementById('book-format-filter').value;
+            const difficultyFilter = document.getElementById('book-difficulty-filter').value;
+            
+            filteredBooks = books.filter(book => {
+                return (currentBookFilter === 'all' || book.topic === currentBookFilter) &&
+                       (!formatFilter || book.format === formatFilter) &&
+                       (!difficultyFilter || book.difficulty === difficultyFilter);
+            });
+            
+            renderBooks();
+        }
+
+        function clearBookFilters() {
+            currentBookFilter = 'all';
+            document.getElementById('book-format-filter').value = '';
+            document.getElementById('book-difficulty-filter').value = '';
+            
+            // Reset filter chips
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            document.querySelector('.filter-chip').classList.add('active');
+            
+            filteredBooks = [...books];
+            renderBooks();
+        }
+
+        function handleBookSearch(event) {
+            const query = event.target.value.toLowerCase().trim();
+            
+            // Clear previous timeout
+            if (searchTimeout) {
+                clearTimeout(searchTimeout);
+            }
+            
+            if (query.length === 0) {
+                isSearching = false;
+                hideSearchSuggestions();
+                filteredBooks = books.filter(book => {
+                    return (currentBookFilter === 'all' || book.topic === currentBookFilter);
+                });
+                renderBooks();
+                return;
+            }
+            
+            isSearching = true;
+            
+            if (event.key === 'Enter') {
+                hideSearchSuggestions();
+                performBookSearch(query);
+            } else if (query.length >= 1) {
+                // Debounce search
+                searchTimeout = setTimeout(() => {
+                    performBookSearch(query);
+                }, 300);
+            }
+        }
+
+        function performBookSearch(query) {
+            // Show loading state
+            showLoadingState();
+            
+            setTimeout(() => {
+                filteredBooks = books.filter(book => 
+                    (book.title.toLowerCase().includes(query) ||
+                    book.author.toLowerCase().includes(query) ||
+                    book.description.toLowerCase().includes(query) ||
+                    book.topic.toLowerCase().includes(query) ||
+                    book.tags.some(tag => tag.toLowerCase().includes(query))) &&
+                    (currentBookFilter === 'all' || book.topic === currentBookFilter)
+                );
+                
+                hideLoadingState();
+                renderBooks();
+            }, 500); // Simulate search delay
+        }
+        
+        function showSearchSuggestions(event) {
+            const query = event.target.value.toLowerCase().trim();
+            const dropdown = document.getElementById('search-suggestions-dropdown');
+            
+            if (query.length === 0) {
+                hideSearchSuggestions();
+                return;
+            }
+            
+            if (query.length >= 1) {
+                const suggestions = generateSearchSuggestions(query);
+                
+                if (suggestions.length > 0) {
+                    dropdown.innerHTML = suggestions.map(suggestion => `
+                        <div class="search-suggestion" onclick="selectSuggestion('${suggestion.query}', '${suggestion.type}')">
+                            <div class="suggestion-icon">${suggestion.icon}</div>
+                            <div class="suggestion-content">
+                                <div class="suggestion-title">${suggestion.title}</div>
+                                <div class="suggestion-meta">${suggestion.meta}</div>
+                            </div>
+                        </div>
+                    `).join('');
+                    
+                    dropdown.classList.remove('hidden');
+                } else {
+                    hideSearchSuggestions();
+                }
+            }
+        }
+        
+        function generateSearchSuggestions(query) {
+            const suggestions = [];
+            
+            // Book title suggestions
+            const titleMatches = books.filter(book => 
+                book.title.toLowerCase().includes(query)
+            ).slice(0, 3);
+            
+            titleMatches.forEach(book => {
+                suggestions.push({
+                    query: book.title,
+                    type: 'book',
+                    title: book.title,
+                    meta: `by ${book.author} • ${book.topic}`,
+                    icon: '📚'
+                });
+            });
+            
+            // Author suggestions
+            const authorMatches = [...new Set(books.filter(book => 
+                book.author.toLowerCase().includes(query)
+            ).map(book => book.author))].slice(0, 2);
+            
+            authorMatches.forEach(author => {
+                const bookCount = books.filter(book => book.author === author).length;
+                suggestions.push({
+                    query: author,
+                    type: 'author',
+                    title: author,
+                    meta: `${bookCount} book${bookCount !== 1 ? 's' : ''}`,
+                    icon: '👤'
+                });
+            });
+            
+            // Topic suggestions
+            const topics = ['HTML', 'CSS', 'JavaScript', 'React', 'Python', 'Database'];
+            const topicMatches = topics.filter(topic => 
+                topic.toLowerCase().includes(query)
+            );
+            
+            topicMatches.forEach(topic => {
+                const bookCount = books.filter(book => book.topic === topic).length;
+                suggestions.push({
+                    query: topic,
+                    type: 'topic',
+                    title: topic,
+                    meta: `${bookCount} book${bookCount !== 1 ? 's' : ''}`,
+                    icon: getTopicIcon(topic)
+                });
+            });
+            
+            // Tag suggestions
+            const allTags = [...new Set(books.flatMap(book => book.tags))];
+            const tagMatches = allTags.filter(tag => 
+                tag.toLowerCase().includes(query)
+            ).slice(0, 2);
+            
+            tagMatches.forEach(tag => {
+                const bookCount = books.filter(book => 
+                    book.tags.some(t => t.toLowerCase() === tag.toLowerCase())
+                ).length;
+                suggestions.push({
+                    query: tag,
+                    type: 'tag',
+                    title: `#${tag}`,
+                    meta: `${bookCount} book${bookCount !== 1 ? 's' : ''}`,
+                    icon: '🏷️'
+                });
+            });
+            
+            return suggestions.slice(0, 6); // Limit to 6 suggestions
+        }
+        
+        function selectSuggestion(query, type) {
+            const searchInput = document.getElementById('bookshelf-search');
+            searchInput.value = query;
+            hideSearchSuggestions();
+            
+            if (type === 'topic') {
+                filterBooksByTopic(query);
+            } else {
+                performBookSearch(query.toLowerCase());
+            }
+        }
+        
+        function hideSearchSuggestions() {
+            document.getElementById('search-suggestions-dropdown').classList.add('hidden');
+        }
+        
+        function getTopicIcon(topic) {
+            const icons = {
+                'HTML': '🌐',
+                'CSS': '🎨',
+                'JavaScript': '⚡',
+                'React': '⚛️',
+                'Python': '🐍',
+                'Database': '🗄️'
+            };
+            return icons[topic] || '📖';
+        }
+        
+        function showLoadingState() {
+            document.getElementById('books-loading').classList.remove('hidden');
+            document.getElementById('books-grid').classList.add('hidden');
+            document.getElementById('books-list').classList.add('hidden');
+            document.getElementById('no-books').classList.add('hidden');
+        }
+        
+        function hideLoadingState() {
+            document.getElementById('books-loading').classList.add('hidden');
+        }
+        
+        function clearBookSearch() {
+            document.getElementById('bookshelf-search').value = '';
+            isSearching = false;
+            currentBookFilter = 'all';
+            
+            // Reset filter chips
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            document.querySelector('.filter-chip').classList.add('active');
+            
+            filteredBooks = [...books];
+            renderBooks();
+        }
+        
+        function filterBooksByTopic(topic) {
+            currentBookFilter = topic;
+            isSearching = false;
+            
+            // Update filter chips
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            
+            const targetChip = Array.from(document.querySelectorAll('.filter-chip')).find(chip => 
+                chip.textContent.trim() === topic
+            );
+            if (targetChip) {
+                targetChip.classList.add('active');
+            }
+            
+            applyBookFilters();
+        }
+
+        // Utility Functions
+        function getResourceIcon(type) {
+            const icons = {
+                'Handwritten Notes': '📝',
+                'Mini eBook': '📚',
+                'Code Snippet': '💻',
+                'Cheat Sheet': '📋'
+            };
+            return icons[type] || '📄';
+        }
+        
+        function getResourceThumbnailClass(topic) {
+            const classes = {
+                'HTML': 'html-thumb',
+                'CSS': 'css-thumb',
+                'JavaScript': 'js-thumb',
+                'React': 'react-thumb',
+                'Node.js': 'node-thumb',
+                'Python': 'python-thumb',
+                'Database': 'default-thumb'
+            };
+            return classes[topic] || 'default-thumb';
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 z-50 p-4 rounded-lg text-white max-w-sm transform transition-all duration-300 ${
+                type === 'success' ? 'bg-green-600' : 
+                type === 'error' ? 'bg-red-600' : 'bg-blue-600'
+            }`;
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            
+            // Animate in
+            setTimeout(() => {
+                toast.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Element SDK
+            initElementSDK();
+            
+            // Render initial resources
+            renderResources();
+            
+            // Add smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Close modals when clicking outside
+            document.getElementById('resource-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeResourceModal();
+                }
+            });
+            
+            document.getElementById('book-detail-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeBookModal();
+                }
+            });
+            
+            document.getElementById('payment-success-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closePaymentModal();
+                }
+            });
+            
+            // Add keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeResourceModal();
+                    closeBookModal();
+                    closePaymentModal();
+                    closeMobileMenu();
+                    hideSearchSuggestions();
+                }
+            });
+            
+            // Hide search suggestions when clicking outside
+            document.addEventListener('click', function(e) {
+                const searchContainer = document.querySelector('.search-container');
+                if (searchContainer && !searchContainer.contains(e.target)) {
+                    hideSearchSuggestions();
+                }
+            });
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99ef360ae22b85de',t:'MTc2MzIxNDU1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
